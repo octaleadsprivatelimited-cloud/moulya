@@ -1,0 +1,104 @@
+import { Link } from 'react-router-dom';
+import { Sun, MapPin, Phone, Mail, Clock, ShieldCheck } from 'lucide-react';
+import { COMPANY_INFO } from '../data/solarData';
+
+export default function Footer() {
+  return (
+    <footer className="bg-emerald-950 text-slate-300">
+      <div className="mx-auto max-w-7xl px-4 py-14 sm:px-6 lg:px-8">
+        <div className="grid grid-cols-1 gap-10 md:grid-cols-2 lg:grid-cols-4">
+          {/* Brand */}
+          <div className="space-y-4">
+            <Link to="/" className="flex items-center gap-2.5">
+              <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-amber-400 text-emerald-950">
+                <Sun className="h-5 w-5" />
+              </div>
+              <div>
+                <span className="block text-lg font-extrabold text-white leading-none">
+                  Moulya Solar
+                </span>
+                <span className="block text-xs text-amber-300 mt-0.5">
+                  Solar Energies
+                </span>
+              </div>
+            </Link>
+            <p className="text-sm leading-relaxed text-slate-400">
+              MNRE-certified & PM Surya Ghar approved rooftop solar installer serving
+              residential, commercial, and industrial clients across Telangana & Andhra Pradesh.
+            </p>
+            <div className="inline-flex items-center gap-2 rounded-lg bg-emerald-900/70 px-3 py-1.5 text-xs font-medium text-emerald-200 border border-emerald-800">
+              <ShieldCheck className="h-4 w-4 text-amber-400" />
+              Up to ₹78,000 Govt. Subsidy
+            </div>
+          </div>
+
+          {/* Quick Links */}
+          <div>
+            <h3 className="text-sm font-bold uppercase tracking-wider text-white mb-4">
+              Quick Links
+            </h3>
+            <ul className="space-y-2.5 text-sm">
+              <li><Link to="/solutions" className="hover:text-amber-400 transition-colors">Solar Solutions</Link></li>
+              <li><Link to="/subsidy" className="hover:text-amber-400 transition-colors">PM Surya Ghar Subsidy</Link></li>
+              <li><Link to="/calculator" className="hover:text-amber-400 transition-colors">Solar ROI Calculator</Link></li>
+              <li><Link to="/projects" className="hover:text-amber-400 transition-colors">Our Projects</Link></li>
+              <li><Link to="/about" className="hover:text-amber-400 transition-colors">About Us</Link></li>
+              <li><Link to="/contact" className="hover:text-amber-400 transition-colors">Book Free Survey</Link></li>
+            </ul>
+          </div>
+
+          {/* Service Regions */}
+          <div>
+            <h3 className="text-sm font-bold uppercase tracking-wider text-white mb-4">
+              Service Coverage
+            </h3>
+            <div className="space-y-3 text-sm text-slate-400">
+              <div>
+                <p className="font-semibold text-white">Telangana</p>
+                <p>Hyderabad, Secunderabad, Warangal, Karimnagar, Nizamabad, Khammam, Nalgonda</p>
+              </div>
+              <div>
+                <p className="font-semibold text-white">Andhra Pradesh</p>
+                <p>Vijayawada, Visakhapatnam, Guntur, Tirupati, Rajahmundry, Kakinada, Nellore</p>
+              </div>
+            </div>
+          </div>
+
+          {/* Contact */}
+          <div>
+            <h3 className="text-sm font-bold uppercase tracking-wider text-white mb-4">
+              Contact Us
+            </h3>
+            <ul className="space-y-3 text-sm">
+              <li className="flex items-start gap-2.5">
+                <MapPin className="h-4 w-4 text-amber-400 shrink-0 mt-0.5" />
+                <span>{COMPANY_INFO.address}</span>
+              </li>
+              <li className="flex items-center gap-2.5">
+                <Phone className="h-4 w-4 text-amber-400 shrink-0" />
+                <a href={COMPANY_INFO.phoneHref} className="hover:text-white transition-colors">
+                  {COMPANY_INFO.phone}
+                </a>
+              </li>
+              <li className="flex items-center gap-2.5">
+                <Mail className="h-4 w-4 text-amber-400 shrink-0" />
+                <a href={`mailto:${COMPANY_INFO.email}`} className="hover:text-white transition-colors">
+                  {COMPANY_INFO.email}
+                </a>
+              </li>
+              <li className="flex items-start gap-2.5">
+                <Clock className="h-4 w-4 text-amber-400 shrink-0 mt-0.5" />
+                <span>{COMPANY_INFO.hours}</span>
+              </li>
+            </ul>
+          </div>
+        </div>
+
+        <div className="mt-12 border-t border-emerald-900 pt-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-400">
+          <p>© {new Date().getFullYear()} {COMPANY_INFO.name}. All rights reserved.</p>
+          <p>Languages Supported: English • తెలుగు • हिन्दी</p>
+        </div>
+      </div>
+    </footer>
+  );
+}
