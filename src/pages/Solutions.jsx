@@ -43,7 +43,7 @@ export default function Solutions() {
                 <span className="block text-xs font-semibold text-slate-500">
                   {item.label}
                 </span>
-                <span className="mt-1 block text-lg font-extrabold text-emerald-900">
+                <span className="mt-1 block text-sm sm:text-lg font-extrabold text-emerald-900">
                   {item.val}
                 </span>
               </div>
@@ -143,24 +143,26 @@ export default function Solutions() {
             System Architectures Compared
           </h2>
           <div className="grid grid-cols-2 gap-3 sm:gap-6 lg:grid-cols-3">
-            {SYSTEM_TYPES.map((sys) => (
+            {SYSTEM_TYPES.map((sys, idx) => (
               <div
                 key={sys.id}
-                className="rounded-2xl border border-slate-200 p-6 space-y-4"
+                className={`${
+                  idx === 2 ? 'col-span-2 lg:col-span-1' : ''
+                } rounded-2xl border border-slate-200 p-4 sm:p-6 space-y-3 sm:space-y-4`}
               >
-                <span className="inline-block text-xs font-bold text-emerald-700 uppercase tracking-wider">
+                <span className="inline-block text-[10px] sm:text-xs font-bold text-emerald-700 uppercase tracking-wider">
                   {sys.badge}
                 </span>
-                <h3 className="text-xl font-bold text-slate-900">{sys.name}</h3>
-                <p className="text-sm text-slate-600">{sys.idealFor}</p>
-                <div className="pt-2 space-y-2 text-xs">
-                  <div className="flex justify-between py-1.5 border-b border-slate-100">
+                <h3 className="text-base sm:text-xl font-bold text-slate-900">{sys.name}</h3>
+                <p className="text-xs sm:text-sm text-slate-600 line-clamp-3 sm:line-clamp-none">{sys.idealFor}</p>
+                <div className="pt-2 space-y-1.5 sm:space-y-2 text-[11px] sm:text-xs">
+                  <div className="flex flex-col sm:flex-row sm:justify-between py-1 sm:py-1.5 border-b border-slate-100">
                     <span className="text-slate-500">Battery Backup</span>
                     <span className="font-semibold text-slate-900">
                       {sys.batteryBackup}
                     </span>
                   </div>
-                  <div className="flex justify-between py-1.5">
+                  <div className="flex flex-col sm:flex-row sm:justify-between py-1 sm:py-1.5">
                     <span className="text-slate-500">Payback Period</span>
                     <span className="font-semibold text-emerald-700">
                       {sys.payback}

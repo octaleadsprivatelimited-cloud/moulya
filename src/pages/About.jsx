@@ -106,17 +106,17 @@ export default function About() {
             {Object.entries(SERVICE_AREAS).map(([state, cities]) => (
               <div
                 key={state}
-                className="rounded-2xl border border-slate-200 bg-slate-50 p-6"
+                className="rounded-2xl border border-slate-200 bg-slate-50 p-4 sm:p-6"
               >
-                <h3 className="text-lg font-bold text-emerald-900 mb-4 flex items-center gap-2">
-                  <MapPin className="h-5 w-5 text-amber-500" />
+                <h3 className="text-sm sm:text-lg font-bold text-emerald-900 mb-3 sm:mb-4 flex items-center gap-1.5 sm:gap-2">
+                  <MapPin className="h-4 w-4 sm:h-5 sm:w-5 text-amber-500 shrink-0" />
                   {state}
                 </h3>
-                <div className="flex flex-wrap gap-2">
+                <div className="flex flex-wrap gap-1.5 sm:gap-2">
                   {cities.map((city) => (
                     <span
                       key={city}
-                      className="rounded-lg bg-white px-3 py-1.5 text-xs font-semibold text-slate-700 border border-slate-200"
+                      className="rounded-lg bg-white px-2 sm:px-3 py-1 sm:py-1.5 text-[11px] sm:text-xs font-semibold text-slate-700 border border-slate-200"
                     >
                       {city}
                     </span>

@@ -470,28 +470,30 @@ export default function Home() {
         </div>
 
         <div className="grid grid-cols-2 gap-3 sm:gap-6 md:grid-cols-3">
-          {PROJECTS.slice(0, 3).map((proj) => (
+          {PROJECTS.slice(0, 3).map((proj, idx) => (
             <div
               key={proj.id}
-              className="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm hover:shadow-md transition-shadow flex flex-col justify-between"
+              className={`${
+                idx === 2 ? 'col-span-2 md:col-span-1' : ''
+              } rounded-2xl border border-slate-200 bg-white p-4 sm:p-6 shadow-sm hover:shadow-md transition-shadow flex flex-col justify-between`}
             >
               <div>
-                <div className="flex items-center justify-between text-xs font-semibold mb-3">
-                  <span className="rounded-full bg-emerald-50 px-2.5 py-1 text-emerald-800">
+                <div className="flex flex-wrap items-center justify-between gap-1 text-[10px] sm:text-xs font-semibold mb-2 sm:mb-3">
+                  <span className="rounded-full bg-emerald-50 px-2 sm:px-2.5 py-0.5 sm:py-1 text-emerald-800">
                     {proj.category}
                   </span>
                   <span className="text-amber-600 font-bold">{proj.capacity}</span>
                 </div>
-                <h3 className="text-lg font-bold text-slate-900">{proj.title}</h3>
-                <p className="mt-1 flex items-center gap-1 text-xs text-slate-500">
-                  <MapPin className="h-3.5 w-3.5 text-emerald-600" />
-                  {proj.location}, {proj.state}
+                <h3 className="text-sm sm:text-lg font-bold text-slate-900 leading-snug">{proj.title}</h3>
+                <p className="mt-1 flex items-center gap-1 text-[11px] sm:text-xs text-slate-500">
+                  <MapPin className="h-3 w-3 sm:h-3.5 sm:w-3.5 text-emerald-600 shrink-0" />
+                  <span className="truncate">{proj.location}, {proj.state}</span>
                 </p>
-                <p className="mt-3 text-sm text-slate-600 leading-relaxed">
+                <p className="mt-2 sm:mt-3 text-xs sm:text-sm text-slate-600 leading-relaxed line-clamp-2 sm:line-clamp-none">
                   {proj.description}
                 </p>
               </div>
-              <div className="mt-5 pt-4 border-t border-slate-100 flex items-center justify-between text-xs font-semibold">
+              <div className="mt-4 sm:mt-5 pt-3 sm:pt-4 border-t border-slate-100 flex flex-col sm:flex-row sm:items-center justify-between gap-1 text-[11px] sm:text-xs font-semibold">
                 <span className="text-emerald-700">{proj.savings}</span>
                 <span className="text-slate-500">{proj.subsidy}</span>
               </div>

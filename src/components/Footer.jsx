@@ -1,8 +1,10 @@
+import { useState } from 'react';
 import { Link } from 'react-router-dom';
-import { Sun, MapPin, Phone, Mail, Clock, ShieldCheck } from 'lucide-react';
+import { Sun, MapPin, Phone, Mail, Clock, ShieldCheck, ChevronDown } from 'lucide-react';
 import { COMPANY_INFO } from '../data/solarData';
 
 export default function Footer() {
+  const [quickLinksOpen, setQuickLinksOpen] = useState(false);
   return (
     <footer className="bg-emerald-950 text-slate-300">
       <div className="mx-auto max-w-7xl px-4 py-14 sm:px-6 lg:px-8">
@@ -34,10 +36,26 @@ export default function Footer() {
 
           {/* Quick Links */}
           <div>
-            <h3 className="text-sm font-bold uppercase tracking-wider text-white mb-4">
+            <button
+              type="button"
+              onClick={() => setQuickLinksOpen(!quickLinksOpen)}
+              className="flex w-full items-center justify-between text-sm font-bold uppercase tracking-wider text-white mb-3 md:hidden cursor-pointer"
+            >
+              <span>Quick Links</span>
+              <ChevronDown
+                className={`h-4 w-4 text-amber-400 transition-transform ${
+                  quickLinksOpen ? 'rotate-180' : ''
+                }`}
+              />
+            </button>
+            <h3 className="hidden md:block text-sm font-bold uppercase tracking-wider text-white mb-4">
               Quick Links
             </h3>
-            <ul className="space-y-2.5 text-sm">
+            <ul
+              className={`space-y-2.5 text-sm ${
+                quickLinksOpen ? 'block' : 'hidden md:block'
+              }`}
+            >
               <li><Link to="/solutions" className="hover:text-amber-400 transition-colors">Solar Solutions</Link></li>
               <li><Link to="/subsidy" className="hover:text-amber-400 transition-colors">PM Surya Ghar Subsidy</Link></li>
               <li><Link to="/calculator" className="hover:text-amber-400 transition-colors">Solar ROI Calculator</Link></li>
@@ -96,7 +114,17 @@ export default function Footer() {
 
         <div className="mt-12 border-t border-emerald-900 pt-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-400">
           <p>© {new Date().getFullYear()} {COMPANY_INFO.name}. All rights reserved.</p>
-          <p>Languages Supported: English • తెలుగు • हिन्दी</p>
+          <p>
+            Developed by{' '}
+            <a
+              href="https://octaleads.com/"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="font-semibold text-amber-400 hover:text-amber-300 underline"
+            >
+              Octaleads Private Limited
+            </a>
+          </p>
         </div>
       </div>
     </footer>
