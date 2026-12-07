@@ -80,6 +80,13 @@ export default function Home() {
     return () => clearInterval(timer);
   }, []);
 
+  useEffect(() => {
+    const projectTimer = setInterval(() => {
+      setProjectOffset((p) => (p + 1) % PROJECTS.length);
+    }, 3500);
+    return () => clearInterval(projectTimer);
+  }, []);
+
   const recommendedKw = Math.max(1, Math.min(10, Math.round(monthlyBill / 1000)));
   const subsidy =
     recommendedKw === 1 ? 30000 : recommendedKw === 2 ? 60000 : 78000;
@@ -289,6 +296,33 @@ export default function Home() {
         </div>
       </section>
 
+      {/* Key Stats Auto-Scrolling Carousel */}
+      <Reveal>
+        <section className="overflow-hidden bg-emerald-950 text-white py-8 border-b border-emerald-900">
+          <div className="animate-stats-scroll">
+            {[...Array(2)].map((_, loopIdx) => (
+              <div key={loopIdx} className="flex items-center gap-12 sm:gap-20 px-6 sm:px-10">
+                {[
+                  { val: '200+', label: 'Installations' },
+                  { val: '50+', label: 'Team Members' },
+                  { val: '18+', label: 'Years Experience' },
+                  { val: '20+', label: 'Cities Served' },
+                ].map((stat) => (
+                  <div key={`${loopIdx}-${stat.label}`} className="flex items-center gap-3 shrink-0">
+                    <span className="text-2xl sm:text-3xl font-extrabold text-amber-400">
+                      {stat.val}
+                    </span>
+                    <span className="text-xs sm:text-sm font-semibold text-emerald-100 whitespace-nowrap">
+                      {stat.label}
+                    </span>
+                  </div>
+                ))}
+              </div>
+            ))}
+          </div>
+        </section>
+      </Reveal>
+
       {/* About Us Section - Reverse Split with Stats & Floating HQ Badge */}
       <Reveal>
         <section className="bg-white py-14 border-b border-slate-200">
@@ -395,28 +429,38 @@ export default function Home() {
           </div>
         </div>
 
-        <div className="grid grid-cols-2 gap-4 lg:grid-cols-4">
-          {visibleProjects.map((proj) => (
-            <Link
-              key={proj.id}
-              to="/projects"
-              className="group overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm hover:shadow-md transition-all"
-            >
-              <img
-                src={proj.img}
-                alt={proj.title}
-                className="h-32 sm:h-36 w-full object-cover group-hover:scale-105 transition-transform duration-300"
-              />
-              <div className="p-3.5">
-                <h3 className="text-xs sm:text-sm font-bold text-slate-900 line-clamp-1 group-hover:text-emerald-800">
-                  {proj.capacity} {proj.category}
-                </h3>
-                <p className="mt-0.5 text-[11px] text-slate-500 truncate">
-                  {proj.location}
-                </p>
-              </div>
-            </Link>
-          ))}
+        <div className="overflow-hidden">
+          <div className="animate-stats-scroll gap-4">
+            {[...PROJECTS, ...PROJECTS].map((proj, idx) => {
+              const imgs = [
+                'https://images.unsplash.com/photo-1509391366360-2e959784a276?auto=format&fit=crop&w=400&q=75',
+                'https://images.unsplash.com/photo-1497440001374-f26997328c1b?auto=format&fit=crop&w=400&q=75',
+                'https://images.unsplash.com/photo-1559302504-64aae6ca6b6d?auto=format&fit=crop&w=400&q=75',
+                'https://images.unsplash.com/photo-1508514177221-188b1cf16e9d?auto=format&fit=crop&w=400&q=75',
+              ];
+              return (
+                <Link
+                  key={`${proj.id}-${idx}`}
+                  to="/projects"
+                  className="group w-60 sm:w-72 shrink-0 overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm hover:shadow-md transition-all"
+                >
+                  <img
+                    src={imgs[idx % imgs.length]}
+                    alt={proj.title}
+                    className="h-32 sm:h-36 w-full object-cover group-hover:scale-105 transition-transform duration-300"
+                  />
+                  <div className="p-3.5">
+                    <h3 className="text-xs sm:text-sm font-bold text-slate-900 line-clamp-1 group-hover:text-emerald-800">
+                      {proj.capacity} {proj.category}
+                    </h3>
+                    <p className="mt-0.5 text-[11px] text-slate-500 truncate">
+                      {proj.location}
+                    </p>
+                  </div>
+                </Link>
+              );
+            })}
+          </div>
         </div>
       </section>
       </Reveal>

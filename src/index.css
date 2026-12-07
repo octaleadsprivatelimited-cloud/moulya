@@ -26,3 +26,18 @@
   opacity: 0;
   animation: letterReveal 0.35s ease-out forwards;
 }
+
+@keyframes statsScroll {
+  0% {
+    transform: translateX(0);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+.animate-stats-scroll {
+  display: flex;
+  width: max-content;
+  animation: statsScroll 18s linear infinite;
+}
