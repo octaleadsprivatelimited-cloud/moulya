@@ -16,29 +16,22 @@ export default function Projects() {
 
   return (
     <div className="bg-slate-50 min-h-screen">
-      {/* Header - Dark Slate Asymmetric */}
-      <section className="bg-emerald-950 text-white py-14 border-b border-emerald-900">
-        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 flex flex-col md:flex-row md:items-center justify-between gap-6">
-          <div>
-            <span className="text-xs font-bold uppercase tracking-wider text-amber-400">
-              Our Portfolio
-            </span>
-            <h1 className="mt-2 text-3xl sm:text-5xl font-extrabold">
-              Solar Installations Across AP & Telangana
-            </h1>
-            <p className="mt-3 max-w-2xl text-slate-400 text-base">
-              Explore residential, commercial, and industrial solar plants
-              engineered and commissioned by Moulya Solar Energies.
-            </p>
-          </div>
-          <div className="border border-slate-700 bg-slate-800/60 px-6 py-4 shrink-0">
-            <span className="block text-2xl font-extrabold text-amber-400">
-              {PROJECTS.length}+ Featured
-            </span>
-            <span className="text-xs text-slate-300">
-              Commissioned Solar Plants
-            </span>
-          </div>
+      {/* Header - Dark Emerald to Solar Home Photo Banner */}
+      <section
+        className="relative overflow-hidden bg-emerald-950 text-white py-14"
+        style={{
+          backgroundImage:
+            'url("https://images.unsplash.com/photo-1508514177221-188b1cf16e9d?auto=format&fit=crop&w=1600&q=80")',
+          backgroundSize: 'cover',
+          backgroundPosition: 'center',
+        }}
+      >
+        <div className="absolute inset-0 bg-gradient-to-r from-emerald-950 via-emerald-950/85 to-emerald-950/35" />
+        <div className="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+          <h1 className="text-3xl sm:text-5xl font-extrabold">Our Projects</h1>
+          <p className="mt-2 text-emerald-100 text-base sm:text-lg">
+            Real Solar Installations Across AP & Telangana
+          </p>
         </div>
       </section>
 

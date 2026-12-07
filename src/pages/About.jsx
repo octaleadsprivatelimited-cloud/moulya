@@ -18,43 +18,24 @@ import { COMPANY_INFO, SERVICE_AREAS } from '../data/solarData';
 export default function About() {
   return (
     <div className="bg-slate-50">
-      {/* Header - Split Dark Emerald & Amber Stat Grid */}
-      <section className="bg-gradient-to-br from-emerald-950 via-emerald-900 to-slate-900 text-white py-16">
-        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
-          <div className="lg:col-span-7 space-y-4">
-            <span className="inline-block bg-amber-400 px-3 py-1 text-xs font-extrabold uppercase tracking-wider text-emerald-950">
-              About Moulya Solar • ECIL, Hyderabad
-            </span>
-            <h1 className="text-3xl sm:text-5xl font-extrabold leading-tight">
-              Powering Telangana & Andhra Pradesh with Clean Solar
-            </h1>
-            <p className="max-w-2xl text-emerald-100 text-base sm:text-lg">
-              Headquartered in ECIL, Hyderabad, {COMPANY_INFO.name} is an
-              MNRE-certified & PM Surya Ghar approved solar EPC company committed
-              to transparent pricing and 25-year reliability.
-            </p>
-          </div>
-
-          <div className="lg:col-span-5 grid grid-cols-2 gap-3">
-            {[
-              { val: '4.8 / 5.0', label: 'Customer Rating' },
-              { val: '200+', label: 'Verified Reviews' },
-              { val: '25 Years', label: 'Panel Warranty' },
-              { val: 'AP & TG', label: 'All Districts Served' },
-            ].map((stat) => (
-              <div
-                key={stat.label}
-                className="border border-emerald-700/70 bg-emerald-950/60 p-5"
-              >
-                <span className="block text-2xl font-extrabold text-amber-400">
-                  {stat.val}
-                </span>
-                <span className="mt-1 block text-xs text-emerald-200">
-                  {stat.label}
-                </span>
-              </div>
-            ))}
-          </div>
+      {/* Header - Dark Emerald to Solar Rooftop Photo Banner */}
+      <section
+        className="relative overflow-hidden bg-emerald-950 text-white py-14"
+        style={{
+          backgroundImage:
+            'url("https://images.unsplash.com/photo-1497440001374-f26997328c1b?auto=format&fit=crop&w=1600&q=80")',
+          backgroundSize: 'cover',
+          backgroundPosition: 'center',
+        }}
+      >
+        <div className="absolute inset-0 bg-gradient-to-r from-emerald-950 via-emerald-950/85 to-emerald-950/35" />
+        <div className="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+          <h1 className="text-3xl sm:text-5xl font-extrabold">
+            About Moulya Solar
+          </h1>
+          <p className="mt-2 text-emerald-100 text-base sm:text-lg">
+            Together for a Greener Tomorrow • ECIL, Hyderabad
+          </p>
         </div>
       </section>
 

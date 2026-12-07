@@ -6,8 +6,17 @@ import { COMPANY_INFO } from '../data/solarData';
 export default function Footer() {
   const [quickLinksOpen, setQuickLinksOpen] = useState(false);
   return (
-    <footer className="bg-emerald-950 text-slate-300">
-      <div className="mx-auto max-w-7xl px-4 py-14 sm:px-6 lg:px-8">
+    <footer
+      className="relative overflow-hidden bg-emerald-950 text-slate-300"
+      style={{
+        backgroundImage:
+          'url("https://images.unsplash.com/photo-1509391366360-2e959784a276?auto=format&fit=crop&w=1600&q=80")',
+        backgroundSize: 'cover',
+        backgroundPosition: 'center',
+      }}
+    >
+      <div className="absolute inset-0 bg-emerald-950/80" />
+      <div className="relative mx-auto max-w-7xl px-4 py-8 sm:px-6 lg:px-8">
         <div className="grid grid-cols-1 gap-10 md:grid-cols-2 lg:grid-cols-4">
           {/* Brand */}
           <div className="space-y-4">
@@ -112,8 +121,9 @@ export default function Footer() {
           </div>
         </div>
 
-        <div className="mt-12 border-t border-emerald-900 pt-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-400">
+        <div className="mt-8 border-t border-emerald-900 pt-4 flex flex-wrap items-center justify-center gap-x-3 gap-y-1 text-center text-xs text-slate-300">
           <p>© {new Date().getFullYear()} {COMPANY_INFO.name}. All rights reserved.</p>
+          <span className="hidden sm:inline text-emerald-700">•</span>
           <p>
             Developed by{' '}
             <a

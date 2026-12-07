@@ -22,34 +22,22 @@ export default function Contact() {
 
   return (
     <div className="bg-slate-50 min-h-screen">
-      {/* Header - Two-Column Emerald Split */}
-      <section className="bg-emerald-900 text-white py-14">
-        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
-          <div className="lg:col-span-8">
-            <span className="text-xs font-bold uppercase tracking-wider text-amber-400">
-              Free Site Survey
-            </span>
-            <h1 className="mt-2 text-3xl sm:text-5xl font-extrabold">
-              Book Your Free Solar Consultation
-            </h1>
-            <p className="mt-3 max-w-2xl text-emerald-100 text-base">
-              Schedule an engineer visit anywhere in Telangana or Andhra Pradesh.
-              Get a custom 3D roof layout, exact quote, and PM Surya Ghar subsidy
-              assessment.
-            </p>
-          </div>
-          <div className="lg:col-span-4 bg-emerald-950/80 border border-emerald-800 p-5 space-y-1">
-            <span className="text-xs font-bold uppercase tracking-wider text-amber-400">
-              Direct Helpline
-            </span>
-            <a
-              href={COMPANY_INFO.phoneHref}
-              className="block text-2xl font-extrabold text-white hover:text-amber-300"
-            >
-              {COMPANY_INFO.phone}
-            </a>
-            <p className="text-xs text-emerald-200">{COMPANY_INFO.hours}</p>
-          </div>
+      {/* Header - Dark Emerald to Support Photo Banner */}
+      <section
+        className="relative overflow-hidden bg-emerald-950 text-white py-14"
+        style={{
+          backgroundImage:
+            'url("https://images.unsplash.com/photo-1521791136064-7986c2920216?auto=format&fit=crop&w=1600&q=80")',
+          backgroundSize: 'cover',
+          backgroundPosition: 'center',
+        }}
+      >
+        <div className="absolute inset-0 bg-gradient-to-r from-emerald-950 via-emerald-950/85 to-emerald-950/35" />
+        <div className="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+          <h1 className="text-3xl sm:text-5xl font-extrabold">Contact Us</h1>
+          <p className="mt-2 text-emerald-100 text-base sm:text-lg">
+            Let&apos;s build a greener future together • Free Site Survey
+          </p>
         </div>
       </section>
 

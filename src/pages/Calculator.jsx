@@ -29,20 +29,25 @@ export default function Calculator() {
 
   return (
     <div className="bg-slate-50 min-h-screen">
-      {/* Header - Minimalist Crisp Top Bar */}
-      <section className="border-b border-slate-200 bg-slate-100 py-10">
-        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-          <div>
-            <span className="text-xs font-bold uppercase tracking-wider text-emerald-700">
-              Interactive ROI Tool
-            </span>
-            <h1 className="mt-1 text-2xl sm:text-4xl font-extrabold text-slate-900">
-              Solar Savings & Subsidy Calculator
-            </h1>
-          </div>
-          <div className="border border-emerald-200 bg-emerald-50 px-4 py-2 text-xs font-semibold text-emerald-900">
-            Calibrated for {state} DISCOM Tariffs
-          </div>
+      {/* Header - Dark Emerald to Calculator Photo Banner */}
+      <section
+        className="relative overflow-hidden bg-emerald-950 text-white py-14"
+        style={{
+          backgroundImage:
+            'url("https://images.unsplash.com/photo-1554224155-6726b3ff858f?auto=format&fit=crop&w=1600&q=80")',
+          backgroundSize: 'cover',
+          backgroundPosition: 'center',
+        }}
+      >
+        <div className="absolute inset-0 bg-gradient-to-r from-emerald-950 via-emerald-950/85 to-emerald-950/35" />
+        <div className="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+          <h1 className="text-3xl sm:text-5xl font-extrabold">
+            Solar Calculator
+          </h1>
+          <p className="mt-2 text-emerald-100 text-base sm:text-lg">
+            Calculate your savings instantly — calibrated for {state} DISCOM
+            tariffs.
+          </p>
         </div>
       </section>
 
