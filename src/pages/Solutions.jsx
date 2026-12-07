@@ -93,24 +93,24 @@ export default function Solutions() {
           ].map((seg) => (
             <div
               key={seg.title}
-              className="rounded-2xl border border-slate-200 bg-white p-7 shadow-sm flex flex-col justify-between"
+              className="rounded-2xl border border-slate-200 bg-white p-4 sm:p-7 shadow-sm flex flex-col justify-between"
             >
               <div>
-                <div className="flex items-center justify-between mb-4">
-                  <div className="flex h-12 w-12 items-center justify-center rounded-xl bg-emerald-50 text-emerald-800">
-                    <seg.icon className="h-6 w-6" />
+                <div className="flex flex-wrap items-center justify-between gap-2 mb-3 sm:mb-4">
+                  <div className="flex h-9 w-9 sm:h-12 sm:w-12 items-center justify-center rounded-xl bg-emerald-50 text-emerald-800">
+                    <seg.icon className="h-5 w-5 sm:h-6 sm:w-6" />
                   </div>
-                  <span className="rounded-full bg-amber-50 px-3 py-1 text-xs font-bold text-amber-700 border border-amber-200">
+                  <span className="rounded-full bg-amber-50 px-2 sm:px-3 py-0.5 sm:py-1 text-[10px] sm:text-xs font-bold text-amber-700 border border-amber-200">
                     {seg.range}
                   </span>
                 </div>
-                <h2 className="text-xl font-extrabold text-slate-900">
+                <h2 className="text-base sm:text-xl font-extrabold text-slate-900">
                   {seg.title}
                 </h2>
-                <p className="mt-2 text-sm text-slate-600 leading-relaxed">
+                <p className="mt-1.5 sm:mt-2 text-xs sm:text-sm text-slate-600 leading-relaxed line-clamp-3 sm:line-clamp-none">
                   {seg.desc}
                 </p>
-                <ul className="mt-5 space-y-2.5">
+                <ul className="hidden sm:block mt-5 space-y-2.5">
                   {seg.points.map((pt) => (
                     <li
                       key={pt}

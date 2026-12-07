@@ -61,32 +61,32 @@ export default function About() {
       <Reveal>
         <section className="mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:px-8">
         <div className="grid grid-cols-2 gap-3 sm:gap-8 md:grid-cols-3">
-          <div className="rounded-2xl bg-white p-6 border border-slate-200 space-y-3">
-            <ShieldCheck className="h-8 w-8 text-emerald-700" />
-            <h2 className="text-lg font-bold text-slate-900">
+          <div className="border border-slate-200 bg-white p-4 sm:p-6 space-y-2 sm:space-y-3">
+            <ShieldCheck className="h-6 w-6 sm:h-8 sm:w-8 text-emerald-700" />
+            <h2 className="text-sm sm:text-lg font-bold text-slate-900">
               MNRE & PM Surya Ghar Approved
             </h2>
-            <p className="text-sm text-slate-600 leading-relaxed">
+            <p className="text-xs sm:text-sm text-slate-600 leading-relaxed">
               Authorized vendor for residential rooftop solar subsidies across
               TGSPDCL, TGNPDCL, APCPDCL, APEPDCL, and APSPDCL.
             </p>
           </div>
-          <div className="rounded-2xl bg-white p-6 border border-slate-200 space-y-3">
-            <Award className="h-8 w-8 text-emerald-700" />
-            <h2 className="text-lg font-bold text-slate-900">
+          <div className="border border-slate-200 bg-white p-4 sm:p-6 space-y-2 sm:space-y-3">
+            <Award className="h-6 w-6 sm:h-8 sm:w-8 text-emerald-700" />
+            <h2 className="text-sm sm:text-lg font-bold text-slate-900">
               4.8★ Rated Service
             </h2>
-            <p className="text-sm text-slate-600 leading-relaxed">
+            <p className="text-xs sm:text-sm text-slate-600 leading-relaxed">
               Backed by 200+ verified customer reviews for neat installation,
               timely net-metering, and responsive post-installation support.
             </p>
           </div>
-          <div className="rounded-2xl bg-white p-6 border border-slate-200 space-y-3">
-            <Users className="h-8 w-8 text-emerald-700" />
-            <h2 className="text-lg font-bold text-slate-900">
+          <div className="col-span-2 md:col-span-1 border border-slate-200 bg-white p-4 sm:p-6 space-y-2 sm:space-y-3">
+            <Users className="h-6 w-6 sm:h-8 sm:w-8 text-emerald-700" />
+            <h2 className="text-sm sm:text-lg font-bold text-slate-900">
               Multilingual Support
             </h2>
-            <p className="text-sm text-slate-600 leading-relaxed">
+            <p className="text-xs sm:text-sm text-slate-600 leading-relaxed">
               Our engineers and customer support team assist you fluently in
               English, Telugu, and Hindi.
             </p>
@@ -134,14 +134,14 @@ export default function About() {
         <section className="bg-emerald-950 text-white py-16">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="grid grid-cols-2 gap-3 sm:gap-8">
-            <div className="border border-emerald-800 border-t-4 border-t-amber-400 bg-emerald-900/50 p-8 space-y-3">
-              <div className="flex items-center gap-3">
-                <Target className="h-6 w-6 text-amber-400" />
-                <h2 className="text-xl font-extrabold text-white">
+            <div className="border border-emerald-800 border-t-4 border-t-amber-400 bg-emerald-900/50 p-4 sm:p-8 space-y-2 sm:space-y-3">
+              <div className="flex items-center gap-2 sm:gap-3">
+                <Target className="h-5 w-5 sm:h-6 sm:w-6 text-amber-400 shrink-0" />
+                <h2 className="text-base sm:text-xl font-extrabold text-white">
                   Our Mission
                 </h2>
               </div>
-              <p className="text-sm text-emerald-100 leading-relaxed">
+              <p className="text-xs sm:text-sm text-emerald-100 leading-relaxed">
                 To make clean, reliable rooftop solar accessible to every home and
                 business in Telangana and Andhra Pradesh through honest sizing,
                 Tier-1 ALMM-approved hardware, and zero-hassle PM Surya Ghar
@@ -149,14 +149,14 @@ export default function About() {
               </p>
             </div>
 
-            <div className="border border-emerald-800 border-t-4 border-t-emerald-400 bg-emerald-900/50 p-8 space-y-3">
-              <div className="flex items-center gap-3">
-                <Eye className="h-6 w-6 text-emerald-300" />
-                <h2 className="text-xl font-extrabold text-white">
+            <div className="border border-emerald-800 border-t-4 border-t-emerald-400 bg-emerald-900/50 p-4 sm:p-8 space-y-2 sm:space-y-3">
+              <div className="flex items-center gap-2 sm:gap-3">
+                <Eye className="h-5 w-5 sm:h-6 sm:w-6 text-emerald-300 shrink-0" />
+                <h2 className="text-base sm:text-xl font-extrabold text-white">
                   Our Vision
                 </h2>
               </div>
-              <p className="text-sm text-emerald-100 leading-relaxed">
+              <p className="text-xs sm:text-sm text-emerald-100 leading-relaxed">
                 To be the most trusted regional solar EPC partner in South
                 India—known for 25-year plant durability, transparent pricing, and
                 measurable electricity bill savings.

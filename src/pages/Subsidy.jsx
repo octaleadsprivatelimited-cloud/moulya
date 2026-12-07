@@ -51,29 +51,29 @@ export default function Subsidy() {
           {SUBSIDY_SLABS.map((slab, idx) => (
             <div
               key={slab.capacity}
-              className={`rounded-2xl p-7 border shadow-sm ${
+              className={`rounded-2xl p-4 sm:p-7 border shadow-sm ${
                 idx === 2
                   ? 'bg-emerald-900 text-white border-emerald-800'
                   : 'bg-white text-slate-900 border-slate-200'
               }`}
             >
-              <div className="flex items-center justify-between mb-4">
+              <div className="flex items-center justify-between mb-2 sm:mb-4">
                 <span
-                  className={`text-sm font-bold uppercase tracking-wider ${
+                  className={`text-xs sm:text-sm font-bold uppercase tracking-wider ${
                     idx === 2 ? 'text-amber-300' : 'text-emerald-700'
                   }`}
                 >
                   {slab.capacity}
                 </span>
                 <IndianRupee
-                  className={`h-5 w-5 ${
+                  className={`h-4 w-4 sm:h-5 sm:w-5 shrink-0 ${
                     idx === 2 ? 'text-amber-400' : 'text-emerald-700'
                   }`}
                 />
               </div>
-              <p className="text-3xl font-extrabold mb-4">{slab.subsidy}</p>
+              <p className="text-xl sm:text-3xl font-extrabold mb-3 sm:mb-4">{slab.subsidy}</p>
               <div
-                className={`space-y-2 text-sm pt-4 border-t ${
+                className={`space-y-1.5 sm:space-y-2 text-xs sm:text-sm pt-3 sm:pt-4 border-t ${
                   idx === 2 ? 'border-emerald-800 text-emerald-100' : 'border-slate-100 text-slate-600'
                 }`}
               >
@@ -167,10 +167,10 @@ export default function Subsidy() {
               )}`}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex w-full items-center justify-center gap-2 rounded-xl bg-emerald-900 py-3.5 text-sm font-bold text-white hover:bg-emerald-800 transition-colors"
+              className="inline-flex w-full items-center justify-center gap-2 rounded-xl bg-emerald-900 px-4 py-3.5 text-xs sm:text-sm font-bold text-white hover:bg-emerald-800 transition-colors text-center"
             >
-              Apply for PM Surya Ghar with Moulya Solar
-              <ArrowRight className="h-4 w-4 text-amber-400" />
+              <span>Apply for PM Surya Ghar</span>
+              <ArrowRight className="h-4 w-4 text-amber-400 shrink-0" />
             </a>
           </div>
         </div>
