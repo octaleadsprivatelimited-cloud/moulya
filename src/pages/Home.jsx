@@ -190,11 +190,11 @@ export default function Home() {
                   <ArrowRight className="h-4 w-4" />
                 </Link>
                 <Link
-                  to="/solutions"
+                  to="/projects"
                   className="inline-flex items-center gap-2 rounded-full border border-white/40 bg-white/10 px-5 py-3 text-sm font-semibold text-white backdrop-blur-sm hover:bg-white/20 transition-all"
                 >
-                  <Play className="h-4 w-4 fill-current" />
-                  Watch Video
+                  Explore Projects
+                  <ArrowRight className="h-4 w-4 text-amber-400" />
                 </Link>
               </div>
 
