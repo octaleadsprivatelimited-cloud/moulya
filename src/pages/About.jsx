@@ -1,5 +1,6 @@
 import { Link } from 'react-router-dom';
 import Reveal from '../components/Reveal';
+import { usePageContent } from '../hooks/usePageContent';
 import {
   ShieldCheck,
   Award,
@@ -16,14 +17,14 @@ import {
 import { COMPANY_INFO, SERVICE_AREAS } from '../data/solarData';
 
 export default function About() {
+  const pageContent = usePageContent('about');
   return (
     <div className="bg-slate-50">
       {/* Header - Dark Emerald to Solar Rooftop Photo Banner */}
       <section
         className="relative overflow-hidden bg-emerald-950 text-white py-14"
         style={{
-          backgroundImage:
-            'url("https://images.unsplash.com/photo-1497440001374-f26997328c1b?auto=format&fit=crop&w=1600&q=80")',
+          backgroundImage: `url("${pageContent.heroImage}")`,
           backgroundSize: 'cover',
           backgroundPosition: 'center',
         }}
@@ -31,10 +32,10 @@ export default function About() {
         <div className="absolute inset-0 bg-gradient-to-r from-emerald-950 via-emerald-950/85 to-emerald-950/35" />
         <div className="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <h1 className="text-3xl sm:text-5xl font-extrabold">
-            About Moulya Solar
+            {pageContent.heroTitle}
           </h1>
           <p className="mt-2 text-emerald-100 text-base sm:text-lg">
-            Together for a Greener Tomorrow • ECIL, Hyderabad
+            {pageContent.heroSubtitle}
           </p>
         </div>
       </section>

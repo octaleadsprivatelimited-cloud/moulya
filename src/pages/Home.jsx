@@ -1,6 +1,7 @@
 import { useState, useEffect } from 'react';
 import { Link } from 'react-router-dom';
 import Reveal from '../components/Reveal';
+import { usePageContent } from '../hooks/usePageContent';
 import {
   ArrowRight,
   CheckCircle2,
@@ -26,6 +27,7 @@ import {
 import { PROJECTS, TESTIMONIALS } from '../data/solarData';
 
 export default function Home() {
+  const pageContent = usePageContent('home');
   const [monthlyBill, setMonthlyBill] = useState(4000);
   const [projectOffset, setProjectOffset] = useState(0);
   const [activeStory, setActiveStory] = useState(0);
@@ -128,8 +130,7 @@ export default function Home() {
       <section
         className="relative overflow-hidden bg-emerald-950 text-white"
         style={{
-          backgroundImage:
-            'url("https://images.unsplash.com/photo-1613665813446-82a78c468a1d?auto=format&fit=crop&w=1800&q=80")',
+          backgroundImage: `url("${pageContent.heroImage}")`,
           backgroundSize: 'cover',
           backgroundPosition: 'center',
         }}

@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import Reveal from '../components/Reveal';
+import { usePageContent } from '../hooks/usePageContent';
 import { CheckCircle2, FileText, IndianRupee, ArrowRight, ShieldCheck } from 'lucide-react';
 import { SUBSIDY_SLABS } from '../data/solarData';
 
@@ -12,6 +13,7 @@ const DOCUMENTS = [
 ];
 
 export default function Subsidy() {
+  const pageContent = usePageContent('subsidy');
   const [checkedDocs, setCheckedDocs] = useState([]);
 
   const toggleDoc = (doc) => {
@@ -26,8 +28,7 @@ export default function Subsidy() {
       <section
         className="relative overflow-hidden bg-emerald-950 text-white py-14"
         style={{
-          backgroundImage:
-            'url("https://images.unsplash.com/photo-1509391366360-2e959784a276?auto=format&fit=crop&w=1600&q=80")',
+          backgroundImage: `url("${pageContent.heroImage}")`,
           backgroundSize: 'cover',
           backgroundPosition: 'center',
         }}
@@ -40,7 +41,7 @@ export default function Subsidy() {
               Government of India • MNRE Scheme
             </span>
             <h1 className="text-3xl sm:text-5xl font-extrabold leading-tight">
-              PM Surya Ghar: <span className="text-amber-400">Muft Bijli Yojana</span>
+              {pageContent.heroTitle}
             </h1>
             <p className="max-w-2xl text-emerald-100 text-sm sm:text-lg leading-relaxed">
               Get up to <strong className="text-amber-300">₹78,000</strong>{' '}

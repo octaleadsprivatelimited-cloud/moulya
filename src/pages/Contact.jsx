@@ -1,9 +1,11 @@
 import { useState } from 'react';
 import Reveal from '../components/Reveal';
+import { usePageContent } from '../hooks/usePageContent';
 import { Phone, Mail, MapPin, Clock, CheckCircle2, ChevronDown } from 'lucide-react';
 import { COMPANY_INFO, FAQS } from '../data/solarData';
 
 export default function Contact() {
+  const pageContent = usePageContent('contact');
   const [submitted, setSubmitted] = useState(false);
   const [openFaq, setOpenFaq] = useState(0);
   const [form, setForm] = useState({

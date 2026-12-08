@@ -1,9 +1,11 @@
 import { useState } from 'react';
 import { Link } from 'react-router-dom';
 import Reveal from '../components/Reveal';
+import { usePageContent } from '../hooks/usePageContent';
 import { Calculator as CalcIcon, Leaf, IndianRupee, Sun, ArrowRight } from 'lucide-react';
 
 export default function Calculator() {
+  const pageContent = usePageContent('calculator');
   const [state, setState] = useState('Telangana');
   const [monthlyBill, setMonthlyBill] = useState(5000);
   const [customerType, setCustomerType] = useState('Residential');
@@ -33,8 +35,7 @@ export default function Calculator() {
       <section
         className="relative overflow-hidden bg-emerald-950 text-white py-14"
         style={{
-          backgroundImage:
-            'url("https://images.unsplash.com/photo-1554224155-6726b3ff858f?auto=format&fit=crop&w=1600&q=80")',
+          backgroundImage: `url("${pageContent.heroImage}")`,
           backgroundSize: 'cover',
           backgroundPosition: 'center',
         }}
@@ -42,7 +43,7 @@ export default function Calculator() {
         <div className="absolute inset-0 bg-gradient-to-r from-emerald-950 via-emerald-950/85 to-emerald-950/35" />
         <div className="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <h1 className="text-3xl sm:text-5xl font-extrabold">
-            Solar Calculator
+            {pageContent.heroTitle}
           </h1>
           <p className="mt-2 text-emerald-100 text-base sm:text-lg">
             Calculate your savings instantly — calibrated for {state} DISCOM

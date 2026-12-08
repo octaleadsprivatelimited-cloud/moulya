@@ -34,6 +34,7 @@ import {
   BarChart3,
   Zap,
   Upload,
+  FileText,
 } from 'lucide-react';
 import { auth, isFirebaseConfigured } from '../firebase';
 import {
@@ -42,6 +43,9 @@ import {
   deleteCollectionItem,
   getCompanyInfo,
   saveCompanyInfo,
+  getPagesContent,
+  savePageContent,
+  DEFAULT_PAGES_CONTENT,
   seedDefaultData,
   uploadProjectImage,
 } from '../services/firestoreService';
@@ -50,17 +54,27 @@ const SIDEBAR_ITEMS = [
   { id: 'dashboard', label: 'Dashboard', icon: LayoutDashboard },
   { id: 'enquiries', label: 'Enquiries', icon: ClipboardList, badge: 12 },
   { id: 'projects', label: 'Projects', icon: FolderKanban },
+  { id: 'pages', label: 'Pages Content', icon: FileText },
   { id: 'testimonials', label: 'Testimonials', icon: MessageSquareQuote },
   { id: 'faqs', label: 'FAQs', icon: HelpCircle },
   { id: 'company', label: 'Settings', icon: Settings },
 ];
 
+const ENQUIRY_STATUSES = ['New', 'Contacted', 'Confirmed', 'Not Interested'];
+
+const STATUS_BADGE_CLASSES = {
+  New: 'bg-sky-100 text-sky-800 border-sky-200',
+  Contacted: 'bg-amber-100 text-amber-800 border-amber-200',
+  Confirmed: 'bg-emerald-100 text-emerald-800 border-emerald-200',
+  'Not Interested': 'bg-red-100 text-red-800 border-red-200',
+};
+
 const SAMPLE_ENQUIRIES = [
   { id: 1, name: 'Suresh Kumar', phone: '9876543210', service: 'Residential', date: '08 Dec 2026', status: 'New' },
   { id: 2, name: 'Priya Sharma', phone: '9345678901', service: 'Commercial', date: '08 Dec 2026', status: 'Contacted' },
-  { id: 3, name: 'Ramesh Babu', phone: '9123456789', service: 'Industrial', date: '07 Dec 2026', status: 'Pending' },
+  { id: 3, name: 'Ramesh Babu', phone: '9123456789', service: 'Industrial', date: '07 Dec 2026', status: 'Confirmed' },
   { id: 4, name: 'Lakshmi Devi', phone: '9988776655', service: 'Residential', date: '07 Dec 2026', status: 'New' },
-  { id: 5, name: 'Naveen Kumar', phone: '8899776655', service: 'Commercial', date: '06 Dec 2026', status: 'Contacted' },
+  { id: 5, name: 'Naveen Kumar', phone: '8899776655', service: 'Commercial', date: '06 Dec 2026', status: 'Not Interested' },
 ];
 
 const PROJECT_THUMBS = [
@@ -80,10 +94,22 @@ export default function Admin() {
   const [sidebarOpen, setSidebarOpen] = useState(false);
   const [chartRange, setChartRange] = useState('30D');
   const [searchQuery, setSearchQuery] = useState('');
+  const [enquiryStatusFilter, setEnquiryStatusFilter] = useState('All');
+  const [enquiryServiceFilter, setEnquiryServiceFilter] = useState('All');
 
   const [projects, setProjects] = useState([]);
+  const [enquiries, setEnquiries] = useState(() => {
+    try {
+      const saved = localStorage.getItem('moulya_admin_enquiries');
+      return saved ? JSON.parse(saved) : SAMPLE_ENQUIRIES;
+    } catch {
+      return SAMPLE_ENQUIRIES;
+    }
+  });
   const [items, setItems] = useState([]);
   const [company, setCompany] = useState({});
+  const [pagesContent, setPagesContent] = useState(DEFAULT_PAGES_CONTENT);
+  const [selectedPageKey, setSelectedPageKey] = useState('home');
   const [loading, setLoading] = useState(false);
   const [statusMsg, setStatusMsg] = useState('');
   const [editingItem, setEditingItem] = useState(null);
@@ -104,11 +130,27 @@ export default function Admin() {
   const loadData = async (tab) => {
     setLoading(true);
     try {
-      const projData = await getCollectionData('projects');
+      let projData = await getCollectionData('projects');
+      if (projData.length === 0) {
+        await seedDefaultData();
+        projData = await getCollectionData('projects');
+      }
       setProjects(projData);
-      if (tab === 'company') {
+      if (tab === 'pages') {
+        const pages = await getPagesContent();
+        setPagesContent(pages);
+      } else if (tab === 'company') {
         const data = await getCompanyInfo();
-        setCompany(data);
+        const waNum =
+          data.whatsappNumber ||
+          (data.whatsappHref?.match(/wa\.me\/(\d+)/)?.[1] ?? '919700045000');
+        setCompany({
+          ...data,
+          phones: Array.isArray(data.phones) && data.phones.length ? data.phones : [data.phone || ''],
+          emails: Array.isArray(data.emails) && data.emails.length ? data.emails : [data.email || ''],
+          addresses: Array.isArray(data.addresses) && data.addresses.length ? data.addresses : [data.address || ''],
+          whatsappNumber: waNum,
+        });
       } else if (tab !== 'dashboard' && tab !== 'enquiries') {
         const data = await getCollectionData(tab);
         setItems(data);
@@ -182,10 +224,41 @@ export default function Admin() {
     }
   };
 
+  const handleEnquiryStatusChange = (id, newStatus) => {
+    setEnquiries((prev) => {
+      const updated = prev.map((e) => (e.id === id ? { ...e, status: newStatus } : e));
+      try {
+        localStorage.setItem('moulya_admin_enquiries', JSON.stringify(updated));
+      } catch {
+        // ignore
+      }
+      return updated;
+    });
+    setStatusMsg(`Enquiry #${id} status updated to "${newStatus}".`);
+  };
+
   const handleSaveCompany = async (e) => {
     e.preventDefault();
     try {
-      await saveCompanyInfo(company);
+      const cleanWa = String(company.whatsappNumber || '').replace(/\D/g, '');
+      const phones = (company.phones || []).filter((p) => p.trim());
+      const emails = (company.emails || []).filter((em) => em.trim());
+      const addresses = (company.addresses || []).filter((a) => a.trim());
+      const payload = {
+        ...company,
+        phones,
+        emails,
+        addresses,
+        phone: phones[0] || company.phone || '',
+        email: emails[0] || company.email || '',
+        address: addresses[0] || company.address || '',
+        whatsappNumber: cleanWa,
+        whatsappHref: cleanWa
+          ? `https://wa.me/${cleanWa}?text=Hello%20Moulya%20Solar%2C%20I%20would%20like%20a%20free%20solar%20site%20survey.`
+          : company.whatsappHref || '',
+      };
+      await saveCompanyInfo(payload);
+      setCompany(payload);
       setStatusMsg('Settings updated.');
     } catch (err) {
       setStatusMsg(err.message);
@@ -411,36 +484,21 @@ export default function Admin() {
             >
               <Menu className="h-5 w-5" />
             </button>
-            <div className="relative flex-1">
-              <Search className="h-4 w-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2" />
-              <input
-                type="text"
-                value={searchQuery}
-                onChange={(e) => setSearchQuery(e.target.value)}
-                placeholder="Search enquiries, projects..."
-                className="w-full rounded-full bg-slate-100 pl-9 pr-4 py-2 text-xs sm:text-sm text-slate-700 focus:outline-none focus:ring-2 focus:ring-emerald-600"
-              />
-            </div>
+            {activeTab !== 'enquiries' && (
+              <div className="relative flex-1">
+                <Search className="h-4 w-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2" />
+                <input
+                  type="text"
+                  value={searchQuery}
+                  onChange={(e) => setSearchQuery(e.target.value)}
+                  placeholder="Search enquiries, projects..."
+                  className="w-full rounded-full bg-slate-100 pl-9 pr-4 py-2 text-xs sm:text-sm text-slate-700 focus:outline-none focus:ring-2 focus:ring-emerald-600"
+                />
+              </div>
+            )}
           </div>
 
           <div className="flex items-center gap-3">
-            <button
-              type="button"
-              onClick={handleSeed}
-              title="Seed Default Data"
-              className="hidden sm:inline-flex items-center gap-1.5 rounded-full border border-emerald-200 bg-emerald-50 px-3 py-1.5 text-xs font-bold text-emerald-900 hover:bg-emerald-100 cursor-pointer"
-            >
-              <Database className="h-3.5 w-3.5" />
-              Seed Data
-            </button>
-            <button
-              type="button"
-              className="relative rounded-full p-2 text-slate-600 hover:bg-slate-100"
-              aria-label="Notifications"
-            >
-              <Bell className="h-5 w-5" />
-              <span className="absolute top-1 right-1 h-2 w-2 rounded-full bg-red-500" />
-            </button>
             <div className="flex items-center gap-2 rounded-full border border-slate-200 bg-slate-50 pl-1.5 pr-3 py-1">
               <span className="flex h-7 w-7 items-center justify-center rounded-full bg-emerald-900 text-xs font-bold text-white">
                 A
@@ -465,41 +523,11 @@ export default function Admin() {
 
           {activeTab === 'dashboard' ? (
             <>
-              {/* Welcome Banner */}
-              <div
-                className="relative overflow-hidden rounded-2xl bg-gradient-to-r from-slate-50 via-white to-emerald-50 border border-slate-200 p-5 sm:p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4"
-                style={{
-                  backgroundImage:
-                    'linear-gradient(to right, rgba(255,255,255,0.96) 45%, rgba(255,255,255,0.45)), url("https://images.unsplash.com/photo-1613665813446-82a78c468a1d?auto=format&fit=crop&w=1200&q=80")',
-                  backgroundSize: 'cover',
-                  backgroundPosition: 'center right',
-                }}
-              >
-                <div>
-                  <h1 className="text-2xl sm:text-3xl font-extrabold text-slate-900">
-                    Dashboard
-                  </h1>
-                  <p className="text-xs sm:text-sm text-slate-600 mt-1">
-                    Welcome back! Here&apos;s what&apos;s happening with your website.
-                  </p>
-                </div>
-                <select
-                  value={chartRange}
-                  onChange={(e) => setChartRange(e.target.value)}
-                  className="self-start sm:self-auto rounded-xl border border-slate-300 bg-white px-3.5 py-2 text-xs font-semibold text-slate-700 shadow-sm"
-                >
-                  <option value="7D">Last 7 Days</option>
-                  <option value="30D">Last 30 Days</option>
-                  <option value="90D">Last 90 Days</option>
-                </select>
-              </div>
-
-              {/* 4 KPI Stat Cards */}
-              <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-4">
+              {/* 3 KPI Stat Cards */}
+              <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
                 {[
                   { label: 'Total Enquiries', val: '248', growth: '+12%', icon: Users, bg: 'bg-emerald-100 text-emerald-800' },
                   { label: 'Completed Projects', val: String(projects.length || 36), growth: '+8%', icon: Sun, bg: 'bg-amber-100 text-amber-800' },
-                  { label: 'Estimated Revenue', val: '₹12.5L', growth: '+15%', icon: IndianRupee, bg: 'bg-emerald-100 text-emerald-800' },
                   { label: 'Website Visitors', val: '142', growth: '+20%', icon: Globe, bg: 'bg-indigo-100 text-indigo-800' },
                 ].map((stat) => (
                   <div
@@ -674,23 +702,36 @@ export default function Admin() {
                         </tr>
                       </thead>
                       <tbody className="divide-y divide-slate-100">
-                        {SAMPLE_ENQUIRIES.map((enq) => (
+                        {enquiries
+                          .filter((enq) => {
+                            if (!searchQuery.trim()) return true;
+                            const q = searchQuery.toLowerCase();
+                            return (
+                              enq.name.toLowerCase().includes(q) ||
+                              enq.phone.toLowerCase().includes(q) ||
+                              enq.service.toLowerCase().includes(q) ||
+                              enq.status.toLowerCase().includes(q)
+                            );
+                          })
+                          .map((enq) => (
                           <tr key={enq.id}>
                             <td className="py-2.5 pr-2 text-slate-400">{enq.id}</td>
                             <td className="py-2.5 pr-2 font-semibold text-slate-800">{enq.name}</td>
                             <td className="py-2.5 pr-2 text-slate-600">{enq.service}</td>
                             <td className="py-2.5">
-                              <span
-                                className={`rounded-full px-2 py-0.5 text-[10px] font-bold ${
-                                  enq.status === 'New'
-                                    ? 'bg-sky-100 text-sky-800'
-                                    : enq.status === 'Contacted'
-                                    ? 'bg-emerald-100 text-emerald-800'
-                                    : 'bg-amber-100 text-amber-800'
+                              <select
+                                value={enq.status}
+                                onChange={(e) => handleEnquiryStatusChange(enq.id, e.target.value)}
+                                className={`rounded-full border px-2 py-0.5 text-[10px] font-bold cursor-pointer focus:outline-none ${
+                                  STATUS_BADGE_CLASSES[enq.status] || 'bg-slate-100 text-slate-800 border-slate-200'
                                 }`}
                               >
-                                {enq.status}
-                              </span>
+                                {ENQUIRY_STATUSES.map((st) => (
+                                  <option key={st} value={st} className="bg-white text-slate-900">
+                                    {st}
+                                  </option>
+                                ))}
+                              </select>
                             </td>
                           </tr>
                         ))}
@@ -712,7 +753,19 @@ export default function Admin() {
                     </button>
                   </div>
                   <div className="grid grid-cols-3 gap-2.5">
-                    {projects.slice(0, 3).map((proj, idx) => (
+                    {projects
+                      .filter((proj) => {
+                        if (!searchQuery.trim()) return true;
+                        const q = searchQuery.toLowerCase();
+                        return (
+                          (proj.title || '').toLowerCase().includes(q) ||
+                          (proj.location || '').toLowerCase().includes(q) ||
+                          (proj.category || '').toLowerCase().includes(q) ||
+                          (proj.capacity || '').toLowerCase().includes(q)
+                        );
+                      })
+                      .slice(0, 3)
+                      .map((proj, idx) => (
                       <div key={proj.docId || proj.id} className="space-y-1.5">
                         <img
                           src={proj.imageUrl || PROJECT_THUMBS[idx % PROJECT_THUMBS.length]}
@@ -758,8 +811,41 @@ export default function Admin() {
               </div>
             </>
           ) : activeTab === 'enquiries' ? (
-            <div className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm">
-              <h2 className="text-lg font-extrabold text-slate-900 mb-4">Customer Enquiries</h2>
+            <div className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm space-y-4">
+              <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                <h2 className="text-lg font-extrabold text-slate-900">Customer Enquiries</h2>
+                <div className="flex flex-wrap items-center gap-2">
+                  <select
+                    value={enquiryServiceFilter}
+                    onChange={(e) => setEnquiryServiceFilter(e.target.value)}
+                    className="rounded-xl border border-slate-300 bg-slate-50 px-3 py-1.5 text-xs font-semibold text-slate-700 focus:border-emerald-700 focus:outline-none"
+                  >
+                    <option value="All">All Services</option>
+                    <option value="Residential">Residential</option>
+                    <option value="Commercial">Commercial</option>
+                    <option value="Industrial">Industrial</option>
+                  </select>
+                </div>
+              </div>
+
+              {/* Status Filter Pills */}
+              <div className="flex flex-wrap gap-2">
+                {['All', ...ENQUIRY_STATUSES].map((st) => (
+                  <button
+                    key={st}
+                    type="button"
+                    onClick={() => setEnquiryStatusFilter(st)}
+                    className={`rounded-full px-3.5 py-1.5 text-xs font-bold transition-colors cursor-pointer ${
+                      enquiryStatusFilter === st
+                        ? 'bg-emerald-900 text-amber-400'
+                        : 'bg-slate-100 text-slate-600 hover:bg-slate-200'
+                    }`}
+                  >
+                    {st}
+                  </button>
+                ))}
+              </div>
+
               <div className="overflow-x-auto">
                 <table className="w-full text-left text-xs sm:text-sm">
                   <thead>
@@ -773,7 +859,15 @@ export default function Admin() {
                     </tr>
                   </thead>
                   <tbody className="divide-y divide-slate-100">
-                    {SAMPLE_ENQUIRIES.map((enq) => (
+                    {enquiries
+                      .filter((enq) => {
+                        const matchStatus =
+                          enquiryStatusFilter === 'All' || enq.status === enquiryStatusFilter;
+                        const matchService =
+                          enquiryServiceFilter === 'All' || enq.service === enquiryServiceFilter;
+                        return matchStatus && matchService;
+                      })
+                      .map((enq) => (
                       <tr key={enq.id}>
                         <td className="py-3 pr-3 text-slate-400">{enq.id}</td>
                         <td className="py-3 pr-3 font-semibold text-slate-900">{enq.name}</td>
@@ -781,9 +875,19 @@ export default function Admin() {
                         <td className="py-3 pr-3 text-slate-600">{enq.service}</td>
                         <td className="py-3 pr-3 text-slate-500">{enq.date}</td>
                         <td className="py-3">
-                          <span className="rounded-full bg-emerald-100 px-2.5 py-0.5 text-xs font-bold text-emerald-800">
-                            {enq.status}
-                          </span>
+                          <select
+                            value={enq.status}
+                            onChange={(e) => handleEnquiryStatusChange(enq.id, e.target.value)}
+                            className={`rounded-full border px-2.5 py-1 text-xs font-bold cursor-pointer focus:outline-none ${
+                              STATUS_BADGE_CLASSES[enq.status] || 'bg-slate-100 text-slate-800 border-slate-200'
+                            }`}
+                          >
+                            {ENQUIRY_STATUSES.map((st) => (
+                              <option key={st} value={st} className="bg-white text-slate-900">
+                                {st}
+                              </option>
+                            ))}
+                          </select>
                         </td>
                       </tr>
                     ))}
@@ -791,30 +895,323 @@ export default function Admin() {
                 </table>
               </div>
             </div>
+          ) : activeTab === 'pages' ? (
+            <div className="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm space-y-6 max-w-4xl">
+              <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                <div>
+                  <h2 className="text-lg font-extrabold text-slate-900">
+                    Manage Website Pages &amp; Hero Sections
+                  </h2>
+                  <p className="text-xs text-slate-500">
+                    Select any page to update its hero image, heading, description, and CTA.
+                  </p>
+                </div>
+              </div>
+
+              {/* Page Selector Pills */}
+              <div className="flex flex-wrap gap-2">
+                {Object.keys(DEFAULT_PAGES_CONTENT).map((key) => (
+                  <button
+                    key={key}
+                    type="button"
+                    onClick={() => setSelectedPageKey(key)}
+                    className={`rounded-full px-3.5 py-1.5 text-xs font-bold transition-colors cursor-pointer ${
+                      selectedPageKey === key
+                        ? 'bg-emerald-900 text-amber-400'
+                        : 'bg-slate-100 text-slate-600 hover:bg-slate-200'
+                    }`}
+                  >
+                    {DEFAULT_PAGES_CONTENT[key].label}
+                  </button>
+                ))}
+              </div>
+
+              {(() => {
+                const current = pagesContent[selectedPageKey] || DEFAULT_PAGES_CONTENT[selectedPageKey];
+                const updateField = (field, val) => {
+                  setPagesContent((prev) => ({
+                    ...prev,
+                    [selectedPageKey]: { ...current, [field]: val },
+                  }));
+                };
+                return (
+                  <form
+                    onSubmit={async (e) => {
+                      e.preventDefault();
+                      try {
+                        await savePageContent(selectedPageKey, current);
+                        setStatusMsg(`${current.label} updated successfully.`);
+                      } catch (err) {
+                        setStatusMsg(err.message);
+                      }
+                    }}
+                    className="space-y-4 border-t border-slate-100 pt-5"
+                  >
+                    <div>
+                      <label className="block text-xs font-semibold text-slate-700 mb-1.5">
+                        Hero Background Image
+                      </label>
+                      {current.heroImage && (
+                        <img
+                          src={current.heroImage}
+                          alt={current.label}
+                          className="h-40 w-full rounded-xl object-cover border border-slate-200 mb-2"
+                        />
+                      )}
+                      <label className="inline-flex items-center gap-2 rounded-xl border-2 border-dashed border-emerald-300 bg-emerald-50/50 px-4 py-2.5 text-xs font-bold text-emerald-900 hover:bg-emerald-50 cursor-pointer">
+                        <Upload className="h-4 w-4 text-emerald-700" />
+                        <span>{uploadingImg ? 'Uploading...' : 'Upload Hero Image'}</span>
+                        <input
+                          type="file"
+                          accept="image/*"
+                          disabled={uploadingImg}
+                          className="hidden"
+                          onChange={async (e) => {
+                            const file = e.target.files?.[0];
+                            if (!file) return;
+                            setUploadingImg(true);
+                            try {
+                              const url = await uploadProjectImage(file);
+                              updateField('heroImage', url);
+                            } catch (err) {
+                              setStatusMsg(err.message);
+                            } finally {
+                              setUploadingImg(false);
+                            }
+                          }}
+                        />
+                      </label>
+                    </div>
+
+                    <div>
+                      <label className="block text-xs font-semibold text-slate-700 mb-1">
+                        Hero Heading
+                      </label>
+                      <input
+                        type="text"
+                        value={current.heroTitle || ''}
+                        onChange={(e) => updateField('heroTitle', e.target.value)}
+                        className="w-full rounded-xl border border-slate-300 px-3.5 py-2 text-sm focus:border-emerald-700 focus:outline-none"
+                      />
+                    </div>
+
+                    <div>
+                      <label className="block text-xs font-semibold text-slate-700 mb-1">
+                        Hero Subtitle / Description
+                      </label>
+                      <textarea
+                        rows={3}
+                        value={current.heroSubtitle || ''}
+                        onChange={(e) => updateField('heroSubtitle', e.target.value)}
+                        className="w-full rounded-xl border border-slate-300 px-3.5 py-2 text-sm focus:border-emerald-700 focus:outline-none"
+                      />
+                    </div>
+
+                    <div>
+                      <label className="block text-xs font-semibold text-slate-700 mb-1">
+                        Primary CTA Button Text
+                      </label>
+                      <input
+                        type="text"
+                        value={current.ctaText || ''}
+                        onChange={(e) => updateField('ctaText', e.target.value)}
+                        className="w-full rounded-xl border border-slate-300 px-3.5 py-2 text-sm focus:border-emerald-700 focus:outline-none"
+                      />
+                    </div>
+
+                    <button
+                      type="submit"
+                      className="inline-flex items-center gap-2 rounded-xl bg-emerald-900 px-6 py-2.5 text-sm font-bold text-white hover:bg-emerald-800 cursor-pointer"
+                    >
+                      <Save className="h-4 w-4 text-amber-400" />
+                      Save Page Content
+                    </button>
+                  </form>
+                );
+              })()}
+            </div>
           ) : activeTab === 'company' ? (
             <form
               onSubmit={handleSaveCompany}
-              className="rounded-2xl border border-slate-200 bg-white p-6 space-y-4 shadow-sm max-w-3xl"
+              className="rounded-2xl border border-slate-200 bg-white p-6 space-y-6 shadow-sm max-w-3xl"
             >
               <h2 className="text-lg font-extrabold text-slate-900">Company &amp; Contact Settings</h2>
+
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                {['name', 'phone', 'email', 'hours', 'address', 'whatsappHref'].map((field) => (
-                  <div
-                    key={field}
-                    className={field === 'address' || field === 'whatsappHref' ? 'sm:col-span-2' : ''}
+                <div>
+                  <label className="block text-xs font-semibold text-slate-700 mb-1">
+                    Company Name
+                  </label>
+                  <input
+                    type="text"
+                    value={company.name || ''}
+                    onChange={(e) => setCompany({ ...company, name: e.target.value })}
+                    className="w-full rounded-xl border border-slate-300 px-3.5 py-2 text-sm focus:border-emerald-700 focus:outline-none"
+                  />
+                </div>
+                <div>
+                  <label className="block text-xs font-semibold text-slate-700 mb-1">
+                    Business Hours
+                  </label>
+                  <input
+                    type="text"
+                    value={company.hours || ''}
+                    onChange={(e) => setCompany({ ...company, hours: e.target.value })}
+                    className="w-full rounded-xl border border-slate-300 px-3.5 py-2 text-sm focus:border-emerald-700 focus:outline-none"
+                  />
+                </div>
+                <div className="sm:col-span-2">
+                  <label className="block text-xs font-semibold text-slate-700 mb-1">
+                    WhatsApp Number (with country code, e.g. 919700045000)
+                  </label>
+                  <input
+                    type="text"
+                    value={company.whatsappNumber || ''}
+                    onChange={(e) => setCompany({ ...company, whatsappNumber: e.target.value })}
+                    placeholder="919700045000"
+                    className="w-full rounded-xl border border-slate-300 px-3.5 py-2 text-sm focus:border-emerald-700 focus:outline-none"
+                  />
+                </div>
+              </div>
+
+              {/* Multiple Phone Numbers */}
+              <div className="space-y-2">
+                <div className="flex items-center justify-between">
+                  <label className="text-xs font-semibold text-slate-700">Phone Numbers</label>
+                  <button
+                    type="button"
+                    onClick={() =>
+                      setCompany({ ...company, phones: [...(company.phones || []), ''] })
+                    }
+                    className="inline-flex items-center gap-1 text-xs font-bold text-emerald-800 hover:underline cursor-pointer"
                   >
-                    <label className="block text-xs font-semibold text-slate-700 capitalize mb-1">
-                      {field}
-                    </label>
+                    <Plus className="h-3.5 w-3.5" /> Add Phone
+                  </button>
+                </div>
+                {(company.phones || ['']).map((ph, idx) => (
+                  <div key={idx} className="flex items-center gap-2">
                     <input
                       type="text"
-                      value={company[field] || ''}
-                      onChange={(e) => setCompany({ ...company, [field]: e.target.value })}
-                      className="w-full rounded-xl border border-slate-300 px-3.5 py-2 text-sm focus:border-emerald-700 focus:outline-none"
+                      value={ph}
+                      onChange={(e) => {
+                        const updated = [...(company.phones || [])];
+                        updated[idx] = e.target.value;
+                        setCompany({ ...company, phones: updated });
+                      }}
+                      placeholder="+91 97000 45000"
+                      className="flex-1 rounded-xl border border-slate-300 px-3.5 py-2 text-sm focus:border-emerald-700 focus:outline-none"
                     />
+                    {(company.phones || []).length > 1 && (
+                      <button
+                        type="button"
+                        onClick={() =>
+                          setCompany({
+                            ...company,
+                            phones: company.phones.filter((_, i) => i !== idx),
+                          })
+                        }
+                        className="rounded-lg border border-red-200 bg-red-50 p-2 text-red-700 hover:bg-red-100 cursor-pointer"
+                        aria-label="Remove phone"
+                      >
+                        <Trash2 className="h-4 w-4" />
+                      </button>
+                    )}
                   </div>
                 ))}
               </div>
+
+              {/* Multiple Emails */}
+              <div className="space-y-2">
+                <div className="flex items-center justify-between">
+                  <label className="text-xs font-semibold text-slate-700">Email Addresses</label>
+                  <button
+                    type="button"
+                    onClick={() =>
+                      setCompany({ ...company, emails: [...(company.emails || []), ''] })
+                    }
+                    className="inline-flex items-center gap-1 text-xs font-bold text-emerald-800 hover:underline cursor-pointer"
+                  >
+                    <Plus className="h-3.5 w-3.5" /> Add Email
+                  </button>
+                </div>
+                {(company.emails || ['']).map((em, idx) => (
+                  <div key={idx} className="flex items-center gap-2">
+                    <input
+                      type="email"
+                      value={em}
+                      onChange={(e) => {
+                        const updated = [...(company.emails || [])];
+                        updated[idx] = e.target.value;
+                        setCompany({ ...company, emails: updated });
+                      }}
+                      placeholder="info@moulyasolar.com"
+                      className="flex-1 rounded-xl border border-slate-300 px-3.5 py-2 text-sm focus:border-emerald-700 focus:outline-none"
+                    />
+                    {(company.emails || []).length > 1 && (
+                      <button
+                        type="button"
+                        onClick={() =>
+                          setCompany({
+                            ...company,
+                            emails: company.emails.filter((_, i) => i !== idx),
+                          })
+                        }
+                        className="rounded-lg border border-red-200 bg-red-50 p-2 text-red-700 hover:bg-red-100 cursor-pointer"
+                        aria-label="Remove email"
+                      >
+                        <Trash2 className="h-4 w-4" />
+                      </button>
+                    )}
+                  </div>
+                ))}
+              </div>
+
+              {/* Multiple Addresses */}
+              <div className="space-y-2">
+                <div className="flex items-center justify-between">
+                  <label className="text-xs font-semibold text-slate-700">Office Addresses</label>
+                  <button
+                    type="button"
+                    onClick={() =>
+                      setCompany({ ...company, addresses: [...(company.addresses || []), ''] })
+                    }
+                    className="inline-flex items-center gap-1 text-xs font-bold text-emerald-800 hover:underline cursor-pointer"
+                  >
+                    <Plus className="h-3.5 w-3.5" /> Add Address
+                  </button>
+                </div>
+                {(company.addresses || ['']).map((addr, idx) => (
+                  <div key={idx} className="flex items-start gap-2">
+                    <textarea
+                      rows={2}
+                      value={addr}
+                      onChange={(e) => {
+                        const updated = [...(company.addresses || [])];
+                        updated[idx] = e.target.value;
+                        setCompany({ ...company, addresses: updated });
+                      }}
+                      placeholder="Office address..."
+                      className="flex-1 rounded-xl border border-slate-300 px-3.5 py-2 text-sm focus:border-emerald-700 focus:outline-none"
+                    />
+                    {(company.addresses || []).length > 1 && (
+                      <button
+                        type="button"
+                        onClick={() =>
+                          setCompany({
+                            ...company,
+                            addresses: company.addresses.filter((_, i) => i !== idx),
+                          })
+                        }
+                        className="rounded-lg border border-red-200 bg-red-50 p-2 text-red-700 hover:bg-red-100 cursor-pointer"
+                        aria-label="Remove address"
+                      >
+                        <Trash2 className="h-4 w-4" />
+                      </button>
+                    )}
+                  </div>
+                ))}
+              </div>
+
               <button
                 type="submit"
                 className="inline-flex items-center gap-2 rounded-xl bg-emerald-900 px-6 py-2.5 text-sm font-bold text-white hover:bg-emerald-800 cursor-pointer"

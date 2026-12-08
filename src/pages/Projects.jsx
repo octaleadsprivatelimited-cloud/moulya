@@ -1,10 +1,12 @@
 import { useState } from 'react';
 import { Link } from 'react-router-dom';
 import Reveal from '../components/Reveal';
+import { usePageContent } from '../hooks/usePageContent';
 import { MapPin, ArrowRight } from 'lucide-react';
 import { PROJECTS } from '../data/solarData';
 
 export default function Projects() {
+  const pageContent = usePageContent('projects');
   const [category, setCategory] = useState('All');
   const [stateFilter, setStateFilter] = useState('All');
 
@@ -20,17 +22,16 @@ export default function Projects() {
       <section
         className="relative overflow-hidden bg-emerald-950 text-white py-14"
         style={{
-          backgroundImage:
-            'url("https://images.unsplash.com/photo-1508514177221-188b1cf16e9d?auto=format&fit=crop&w=1600&q=80")',
+          backgroundImage: `url("${pageContent.heroImage}")`,
           backgroundSize: 'cover',
           backgroundPosition: 'center',
         }}
       >
         <div className="absolute inset-0 bg-gradient-to-r from-emerald-950 via-emerald-950/85 to-emerald-950/35" />
         <div className="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <h1 className="text-3xl sm:text-5xl font-extrabold">Our Projects</h1>
+          <h1 className="text-3xl sm:text-5xl font-extrabold">{pageContent.heroTitle}</h1>
           <p className="mt-2 text-emerald-100 text-base sm:text-lg">
-            Real Solar Installations Across AP & Telangana
+            {pageContent.heroSubtitle}
           </p>
         </div>
       </section>

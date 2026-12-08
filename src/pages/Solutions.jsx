@@ -1,6 +1,7 @@
 import { Link } from 'react-router-dom';
 import { CheckCircle2, ArrowRight, Home as HomeIcon, Building2, Factory, Shield, Cpu, Wrench } from 'lucide-react';
 import Reveal from '../components/Reveal';
+import { usePageContent } from '../hooks/usePageContent';
 import { SYSTEM_TYPES } from '../data/solarData';
 
 const SEGMENTS = [
@@ -49,14 +50,14 @@ const SEGMENTS = [
 ];
 
 export default function Solutions() {
+  const pageContent = usePageContent('solutions');
   return (
     <div className="bg-slate-50 min-h-screen">
       {/* Header - Dark Emerald to Solar Photo Banner */}
       <section
         className="relative overflow-hidden bg-emerald-950 text-white py-10 sm:py-11"
         style={{
-          backgroundImage:
-            'url("https://images.unsplash.com/photo-1613665813446-82a78c468a1d?auto=format&fit=crop&w=1600&q=80")',
+          backgroundImage: `url("${pageContent.heroImage}")`,
           backgroundSize: 'cover',
           backgroundPosition: 'center',
         }}
@@ -71,10 +72,10 @@ export default function Solutions() {
             <span className="text-amber-400 font-semibold">Solar Solutions</span>
           </nav>
           <h1 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight">
-            Solar Solutions for Every Need
+            {pageContent.heroTitle}
           </h1>
           <p className="mt-2.5 max-w-2xl text-emerald-100 text-sm sm:text-base leading-relaxed">
-            Tailored residential, commercial, and industrial solar installations engineered for maximum savings across Andhra Pradesh and Telangana.
+            {pageContent.heroSubtitle}
           </p>
         </div>
       </section>
