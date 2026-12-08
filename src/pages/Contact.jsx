@@ -17,7 +17,20 @@ export default function Contact() {
 
   const handleSubmit = (e) => {
     e.preventDefault();
+    const lines = [
+      'Hello Moulya Solar, I would like to book a Free Site Survey.',
+      `Name: ${form.name}`,
+      `Phone: ${form.phone}`,
+      `City: ${form.city}`,
+      `State: ${form.state}`,
+      `Monthly Bill: ${form.bill}`,
+    ];
+    if (form.message.trim()) {
+      lines.push(`Message: ${form.message.trim()}`);
+    }
+    const waUrl = `https://wa.me/919700045000?text=${encodeURIComponent(lines.join('\n'))}`;
     setSubmitted(true);
+    window.open(waUrl, '_blank', 'noopener,noreferrer');
   };
 
   return (

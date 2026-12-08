@@ -96,25 +96,25 @@ export default function Solutions() {
                       className="h-full w-full object-cover group-hover:scale-105 transition-transform duration-300"
                     />
                   </div>
-                  <div className="p-5 sm:p-6">
-                    <div className="flex flex-wrap items-center justify-between gap-2 mb-3">
-                      <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-emerald-50 text-emerald-800">
-                        <seg.icon className="h-5 w-5" />
+                  <div className="p-3.5 sm:p-6">
+                    <div className="flex flex-wrap items-center justify-between gap-2 mb-2 sm:mb-3">
+                      <div className="flex h-8 w-8 sm:h-10 sm:w-10 items-center justify-center rounded-xl bg-emerald-50 text-emerald-800">
+                        <seg.icon className="h-4 w-4 sm:h-5 sm:w-5" />
                       </div>
-                      <span className="rounded-full bg-amber-50 px-3 py-1 text-xs font-bold text-amber-800 border border-amber-200">
+                      <span className="rounded-full bg-amber-50 px-2 sm:px-3 py-0.5 sm:py-1 text-[10px] sm:text-xs font-bold text-amber-800 border border-amber-200">
                         {seg.range}
                       </span>
                     </div>
-                    <h2 className="text-lg sm:text-xl font-extrabold text-slate-900">
+                    <h2 className="text-sm sm:text-xl font-extrabold text-slate-900">
                       {seg.title}
                     </h2>
-                    <p className="mt-1 text-xs font-semibold text-emerald-700">
+                    <p className="mt-1 text-[11px] sm:text-xs font-semibold text-emerald-700 line-clamp-1">
                       Ideal for: {seg.idealFor}
                     </p>
-                    <p className="mt-2.5 text-sm text-slate-600 leading-relaxed">
+                    <p className="mt-1.5 sm:mt-2.5 text-xs sm:text-sm text-slate-600 leading-relaxed line-clamp-2 sm:line-clamp-none">
                       {seg.desc}
                     </p>
-                    <ul className="mt-4 space-y-2">
+                    <ul className="hidden sm:block mt-4 space-y-2">
                       {seg.points.map((pt) => (
                         <li
                           key={pt}
@@ -127,10 +127,10 @@ export default function Solutions() {
                     </ul>
                   </div>
                 </div>
-                <div className="px-5 pb-5 sm:px-6 sm:pb-6 pt-2">
+                <div className="px-3.5 pb-3.5 sm:px-6 sm:pb-6 pt-1 sm:pt-2">
                   <Link
                     to={seg.to}
-                    className="inline-flex w-full items-center justify-center gap-2 rounded-xl bg-emerald-900 px-4 py-3 text-sm font-bold text-white hover:bg-emerald-800 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-400 focus-visible:ring-offset-2 transition-colors"
+                    className="inline-flex w-full items-center justify-center gap-1.5 sm:gap-2 rounded-xl bg-emerald-900 px-3 sm:px-4 py-2 sm:py-3 text-xs sm:text-sm font-bold text-white hover:bg-emerald-800 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-400 focus-visible:ring-offset-2 transition-colors"
                   >
                     <span>Explore Solution</span>
                     <ArrowRight className="h-4 w-4 text-amber-400 shrink-0" />
