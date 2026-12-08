@@ -15,7 +15,7 @@ export default function Footer() {
         backgroundPosition: 'center',
       }}
     >
-      <div className="absolute inset-0 bg-emerald-950/80" />
+      <div className="absolute inset-0 bg-emerald-950/92" />
       <div className="relative mx-auto max-w-7xl px-4 py-8 sm:px-6 lg:px-8">
         <div className="grid grid-cols-1 gap-10 md:grid-cols-2 lg:grid-cols-4">
           {/* Brand */}
@@ -33,14 +33,10 @@ export default function Footer() {
                 </span>
               </div>
             </Link>
-            <p className="text-sm leading-relaxed text-slate-400">
-              MNRE-certified & PM Surya Ghar approved rooftop solar installer serving
-              residential, commercial, and industrial clients across Telangana & Andhra Pradesh.
+            <p className="text-sm leading-relaxed text-slate-300">
+              MNRE-certified &amp; PM Surya Ghar approved rooftop solar installer serving
+              residential, commercial, and industrial clients across Telangana &amp; Andhra Pradesh.
             </p>
-            <div className="inline-flex items-center gap-2 rounded-lg bg-emerald-900/70 px-3 py-1.5 text-xs font-medium text-emerald-200 border border-emerald-800">
-              <ShieldCheck className="h-4 w-4 text-amber-400" />
-              Up to ₹78,000 Govt. Subsidy
-            </div>
           </div>
 
           {/* Quick Links */}
@@ -79,15 +75,21 @@ export default function Footer() {
             <h3 className="text-sm font-bold uppercase tracking-wider text-white mb-4">
               Service Coverage
             </h3>
-            <div className="space-y-3 text-sm text-slate-400">
+            <div className="space-y-3 text-[15px] leading-relaxed text-slate-300">
               <div>
                 <p className="font-semibold text-white">Telangana</p>
-                <p>Hyderabad, Secunderabad, Warangal, Karimnagar, Nizamabad, Khammam, Nalgonda</p>
+                <p>Hyderabad, Warangal, Karimnagar</p>
               </div>
               <div>
                 <p className="font-semibold text-white">Andhra Pradesh</p>
-                <p>Vijayawada, Visakhapatnam, Guntur, Tirupati, Rajahmundry, Kakinada, Nellore</p>
+                <p>Vijayawada, Visakhapatnam, Tirupati</p>
               </div>
+              <Link
+                to="/contact"
+                className="inline-block text-xs font-semibold text-amber-400 hover:text-amber-300 underline underline-offset-2 pt-1"
+              >
+                View Full Service Area →
+              </Link>
             </div>
           </div>
 
@@ -96,7 +98,7 @@ export default function Footer() {
             <h3 className="text-sm font-bold uppercase tracking-wider text-white mb-4">
               Contact Us
             </h3>
-            <ul className="space-y-3 text-sm">
+            <ul className="space-y-3 text-[15px] leading-relaxed text-slate-300">
               <li className="flex items-start gap-2.5">
                 <MapPin className="h-4 w-4 text-amber-400 shrink-0 mt-0.5" />
                 <span>{COMPANY_INFO.address}</span>
@@ -123,6 +125,14 @@ export default function Footer() {
 
         <div className="mt-8 border-t border-emerald-900 pt-4 flex flex-wrap items-center justify-center gap-x-3 gap-y-1 text-center text-xs text-slate-300">
           <p>© {new Date().getFullYear()} {COMPANY_INFO.name}. All rights reserved.</p>
+          <span className="hidden sm:inline text-emerald-700">•</span>
+          <Link to="/contact" className="hover:text-amber-300 transition-colors">
+            Privacy Policy
+          </Link>
+          <span className="hidden sm:inline text-emerald-700">•</span>
+          <Link to="/contact" className="hover:text-amber-300 transition-colors">
+            Terms &amp; Conditions
+          </Link>
           <span className="hidden sm:inline text-emerald-700">•</span>
           <p>
             Developed by{' '}

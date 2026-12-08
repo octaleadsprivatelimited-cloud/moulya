@@ -41,9 +41,9 @@ export default function Home() {
       icon: HomeIcon,
       img: 'https://images.unsplash.com/photo-1508514177221-188b1cf16e9d?auto=format&fit=crop&w=900&q=80',
       points: [
-        'Eligible for up to ₹78,000 PM Surya Ghar subsidy',
+        'Eligible for up to ₹78,000 PM Surya Ghar subsidy (for 3 kW+ grid-connected homes)',
         'Elevated or flush GI mounting structures',
-        '25-year linear performance warranty',
+        '25-year linear performance warranty (on Tier-1 solar modules)',
       ],
     },
     {
@@ -53,7 +53,7 @@ export default function Home() {
       icon: Building2,
       img: 'https://images.unsplash.com/photo-1497440001374-f26997328c1b?auto=format&fit=crop&w=900&q=80',
       points: [
-        '40% Accelerated Depreciation tax benefit',
+        '40% Accelerated Depreciation tax benefit (for eligible commercial entities)',
         '3 to 3.5 years typical payback period',
         'Smart mobile app generation monitoring',
       ],
@@ -118,14 +118,14 @@ export default function Home() {
         className="relative overflow-hidden bg-emerald-950 text-white"
         style={{
           backgroundImage:
-            'url("https://images.unsplash.com/photo-1509391366360-2e959784a276?auto=format&fit=crop&w=1800&q=80")',
+            'url("https://images.unsplash.com/photo-1613665813446-82a78c468a1d?auto=format&fit=crop&w=1800&q=80")',
           backgroundSize: 'cover',
           backgroundPosition: 'center',
         }}
       >
-        <div className="absolute inset-0 bg-gradient-to-r from-emerald-950/95 via-emerald-950/80 to-emerald-950/40" />
+        <div className="absolute inset-0 bg-gradient-to-r from-emerald-950/85 via-emerald-950/60 to-emerald-950/25" />
 
-        <div className="relative mx-auto max-w-7xl px-4 py-14 sm:px-6 lg:px-8 lg:py-20">
+        <div className="relative mx-auto max-w-7xl px-4 py-10 sm:px-6 lg:px-8 lg:py-14">
           <div className="grid grid-cols-1 items-center gap-10 lg:grid-cols-12">
             {/* Left Copy */}
             <div className="lg:col-span-7 space-y-5">
@@ -141,7 +141,7 @@ export default function Home() {
                 ))}
               </p>
 
-              <h1 className="text-4xl font-extrabold tracking-tight sm:text-5xl lg:text-6xl leading-[1.1]">
+              <h1 className="text-3xl font-extrabold tracking-tight sm:text-4xl lg:text-5xl leading-[1.12]">
                 {(() => {
                   const parts = [
                     { text: 'Power Your Home with ', highlight: false },
@@ -198,10 +198,10 @@ export default function Home() {
                 </Link>
                 <Link
                   to="/projects"
-                  className="inline-flex items-center gap-2 rounded-full border border-white/40 bg-white/10 px-5 py-3 text-sm font-semibold text-white backdrop-blur-sm hover:bg-white/20 transition-all"
+                  className="inline-flex items-center gap-2 rounded-full border border-white/60 bg-transparent px-5 py-3 text-sm font-medium text-white hover:bg-white/10 hover:border-white transition-all"
                 >
                   Explore Projects
-                  <ArrowRight className="h-4 w-4 text-amber-400" />
+                  <ArrowRight className="h-4 w-4" />
                 </Link>
               </div>
 
@@ -223,7 +223,7 @@ export default function Home() {
 
             {/* Right Floating Solar Estimator */}
             <div className="lg:col-span-5">
-              <div className="rounded-2xl bg-white p-5 sm:p-6 text-slate-900 shadow-2xl">
+              <div className="w-full max-w-md lg:ml-auto rounded-2xl bg-white p-5 sm:p-6 text-slate-900 shadow-2xl">
                 <div className="inline-flex items-center gap-2 rounded-lg bg-emerald-900 px-3.5 py-2 text-xs font-bold text-white mb-2">
                   <Calculator className="h-4 w-4 text-amber-400" />
                   Solar Estimator
@@ -342,20 +342,17 @@ export default function Home() {
               a 25-year performance warranty.
             </p>
 
-            <div className="grid grid-cols-3 gap-3 pt-1">
+            <div className="flex flex-wrap items-center gap-x-6 gap-y-2 border-t border-slate-100 pt-3">
               {[
                 { val: '200+', label: 'Installations' },
                 { val: '4.8 / 5', label: 'Google Rating' },
                 { val: '25 Yrs', label: 'Warranty' },
               ].map((st) => (
-                <div
-                  key={st.label}
-                  className="rounded-xl border border-slate-200 bg-slate-50 p-3 text-center"
-                >
-                  <span className="block text-base sm:text-lg font-extrabold text-emerald-900">
+                <div key={st.label} className="flex items-baseline gap-1.5">
+                  <span className="text-sm sm:text-base font-extrabold text-emerald-900">
                     {st.val}
                   </span>
-                  <span className="block text-[11px] font-medium text-slate-500">
+                  <span className="text-xs font-medium text-slate-500">
                     {st.label}
                   </span>
                 </div>
@@ -374,22 +371,22 @@ export default function Home() {
 
           <div className="lg:col-span-6 relative">
             <img
-              src="https://images.unsplash.com/photo-1509391366360-2e959784a276?auto=format&fit=crop&w=900&q=80"
-              alt="Moulya Solar Rooftop Installation"
+              src="https://images.unsplash.com/photo-1592833159155-c62df1b65634?auto=format&fit=crop&w=900&q=80"
+              alt="Completed Residential Rooftop Solar Installation"
               className="h-64 sm:h-80 w-full rounded-2xl object-cover shadow-lg"
             />
-            <div className="absolute bottom-4 left-4 rounded-xl bg-emerald-950/90 px-4 py-2.5 text-white backdrop-blur-sm border border-emerald-800">
-              <p className="text-xs font-bold text-amber-400">ECIL, Hyderabad</p>
-              <p className="text-[11px] text-emerald-100">
-                Serving all districts of AP & Telangana
-              </p>
+            <div className="mt-2.5 flex items-center justify-between px-1">
+              <span className="inline-flex items-center gap-1.5 text-xs font-semibold text-emerald-900">
+                <span className="h-2 w-2 rounded-full bg-amber-400" />
+                Based in Hyderabad, serving AP &amp; Telangana
+              </span>
             </div>
           </div>
         </div>
       </section>
       </Reveal>
 
-      {/* Full-Width Our Projects 4-Card Carousel */}
+      {/* Full-Width Our Projects Gallery */}
       <Reveal>
         <section className="mx-auto max-w-7xl px-4 py-14 sm:px-6 lg:px-8">
         <div className="flex items-center justify-between mb-6">
@@ -404,72 +401,82 @@ export default function Home() {
           <div className="flex items-center gap-3">
             <Link
               to="/projects"
-              className="hidden sm:inline-flex items-center gap-1 text-xs font-bold text-emerald-800 hover:text-emerald-950"
+              className="hidden sm:inline-flex items-center gap-1 text-xs font-bold text-emerald-800 hover:text-emerald-950 mr-1"
             >
               View All Projects <ArrowRight className="h-3.5 w-3.5" />
             </Link>
             <button
               type="button"
               onClick={() =>
-                setProjectOffset((p) => (p === 0 ? PROJECTS.length - 1 : p - 1))
+                document.getElementById('projects-carousel')?.scrollBy({ left: -380, behavior: 'smooth' })
               }
-              className="flex h-8 w-8 items-center justify-center rounded-full border border-slate-300 bg-white text-slate-700 hover:bg-emerald-900 hover:text-white transition-colors cursor-pointer"
+              className="flex h-10 w-10 items-center justify-center rounded-full border-2 border-emerald-900 bg-white text-emerald-900 shadow-sm hover:bg-emerald-900 hover:text-white transition-colors cursor-pointer"
               aria-label="Previous projects"
             >
-              <ChevronLeft className="h-4 w-4" />
+              <ChevronLeft className="h-5 w-5" />
             </button>
             <button
               type="button"
-              onClick={() => setProjectOffset((p) => (p + 1) % PROJECTS.length)}
-              className="flex h-8 w-8 items-center justify-center rounded-full border border-slate-300 bg-white text-slate-700 hover:bg-emerald-900 hover:text-white transition-colors cursor-pointer"
+              onClick={() =>
+                document.getElementById('projects-carousel')?.scrollBy({ left: 380, behavior: 'smooth' })
+              }
+              className="flex h-10 w-10 items-center justify-center rounded-full border-2 border-emerald-900 bg-white text-emerald-900 shadow-sm hover:bg-emerald-900 hover:text-white transition-colors cursor-pointer"
               aria-label="Next projects"
             >
-              <ChevronRight className="h-4 w-4" />
+              <ChevronRight className="h-5 w-5" />
             </button>
           </div>
         </div>
 
-        <div className="overflow-hidden">
-          <div className="animate-stats-scroll gap-4">
-            {[...PROJECTS, ...PROJECTS].map((proj, idx) => {
-              const imgs = [
-                'https://images.unsplash.com/photo-1509391366360-2e959784a276?auto=format&fit=crop&w=400&q=75',
-                'https://images.unsplash.com/photo-1497440001374-f26997328c1b?auto=format&fit=crop&w=400&q=75',
-                'https://images.unsplash.com/photo-1559302504-64aae6ca6b6d?auto=format&fit=crop&w=400&q=75',
-                'https://images.unsplash.com/photo-1508514177221-188b1cf16e9d?auto=format&fit=crop&w=400&q=75',
-              ];
-              return (
-                <Link
-                  key={`${proj.id}-${idx}`}
-                  to="/projects"
-                  className="group w-60 sm:w-72 shrink-0 overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm hover:shadow-md transition-all"
-                >
+        <div
+          id="projects-carousel"
+          className="flex gap-4 overflow-x-auto scroll-smooth pb-2 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
+        >
+          {PROJECTS.map((proj, idx) => {
+            const imgs = [
+              'https://images.unsplash.com/photo-1613665813446-82a78c468a1d?auto=format&fit=crop&w=800&q=80',
+              'https://images.unsplash.com/photo-1592833159155-c62df1b65634?auto=format&fit=crop&w=800&q=80',
+              'https://images.unsplash.com/photo-1559302504-64aae6ca6b6d?auto=format&fit=crop&w=800&q=80',
+              'https://images.unsplash.com/photo-1508514177221-188b1cf16e9d?auto=format&fit=crop&w=800&q=80',
+            ];
+            return (
+              <Link
+                key={proj.id}
+                to={`/projects/${proj.id}`}
+                className="group w-[78%] sm:w-[46%] lg:w-[calc((100%-3rem)/3.2)] shrink-0 overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm hover:shadow-md transition-all"
+              >
+                <div className="aspect-[16/10] w-full overflow-hidden bg-slate-100">
                   <img
                     src={imgs[idx % imgs.length]}
                     alt={proj.title}
-                    className="h-32 sm:h-36 w-full object-cover group-hover:scale-105 transition-transform duration-300"
+                    className="h-full w-full object-cover group-hover:scale-105 transition-transform duration-300"
                   />
-                  <div className="p-3.5">
-                    <h3 className="text-xs sm:text-sm font-bold text-slate-900 line-clamp-1 group-hover:text-emerald-800">
-                      {proj.capacity} {proj.category}
-                    </h3>
-                    <p className="mt-0.5 text-[11px] text-slate-500 truncate">
-                      {proj.location}
-                    </p>
+                </div>
+                <div className="p-4 space-y-1.5">
+                  <div className="flex items-center justify-between gap-2">
+                    <span className="text-sm font-extrabold text-emerald-900">
+                      {proj.capacity}
+                    </span>
+                    <span className="rounded-full bg-emerald-50 border border-emerald-200 px-2.5 py-0.5 text-[11px] font-semibold text-emerald-800">
+                      {proj.category}
+                    </span>
                   </div>
-                </Link>
-              );
-            })}
-          </div>
+                  <p className="text-xs font-medium text-slate-600 truncate">
+                    {proj.location}
+                  </p>
+                </div>
+              </Link>
+            );
+          })}
         </div>
       </section>
       </Reveal>
 
       {/* Our Solar Solutions - Interactive Tabbed Showcase */}
       <Reveal>
-        <section className="bg-slate-50 py-14 border-t border-slate-200">
+        <section className="bg-slate-50 py-10 border-t border-slate-200">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-8">
+          <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-6">
             <div>
               <span className="text-xs font-bold uppercase tracking-widest text-emerald-700">
                 Our Solar Solutions
@@ -497,16 +504,18 @@ export default function Home() {
             </div>
           </div>
 
-          <div className="overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm grid grid-cols-1 lg:grid-cols-12 items-center">
-            <div className="lg:col-span-6 p-3 sm:p-4">
-              <img
-                src={currentSolution.img}
-                alt={currentSolution.title}
-                className="h-56 sm:h-72 lg:h-80 w-full rounded-xl object-cover"
-              />
+          <div className="overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm grid grid-cols-1 lg:grid-cols-12 items-stretch">
+            <div className="lg:col-span-6">
+              <div className="aspect-[16/10] lg:aspect-auto lg:h-full lg:min-h-[300px] w-full overflow-hidden">
+                <img
+                  src={currentSolution.img}
+                  alt={currentSolution.title}
+                  className="h-full w-full object-cover"
+                />
+              </div>
             </div>
 
-            <div className="lg:col-span-6 p-6 sm:p-10 flex flex-col justify-between space-y-6">
+            <div className="lg:col-span-6 p-5 sm:p-6 flex flex-col justify-between space-y-5">
               <div className="space-y-4">
                 <div className="flex items-center justify-between gap-3">
                   <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-emerald-900 text-amber-400">
@@ -540,10 +549,10 @@ export default function Home() {
               <div>
                 <Link
                   to="/solutions"
-                  className="inline-flex items-center gap-2 rounded-full bg-emerald-900 px-6 py-3 text-sm font-bold text-white hover:bg-emerald-800 transition-colors"
+                  className="inline-flex items-center gap-2 rounded-full bg-amber-400 px-6 py-3 text-sm font-bold text-emerald-950 shadow-md hover:bg-amber-300 transition-colors"
                 >
                   Explore {currentSolution.title}
-                  <ArrowRight className="h-4 w-4 text-amber-400" />
+                  <ArrowRight className="h-4 w-4" />
                 </Link>
               </div>
             </div>
@@ -554,9 +563,9 @@ export default function Home() {
 
       {/* Zero-Hassle Execution - Clean 4-Column Light Grid */}
       <Reveal>
-        <section className="bg-white py-16 border-t border-slate-200">
+        <section className="bg-emerald-50/40 py-14 border-t border-slate-200">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-10">
+          <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-8">
             <div>
               <span className="text-xs font-bold uppercase tracking-widest text-emerald-700">
                 Zero-Hassle Execution
@@ -567,41 +576,46 @@ export default function Home() {
             </div>
             <Link
               to="/contact"
-              className="inline-flex items-center gap-2 rounded-full bg-emerald-900 px-5 py-2.5 text-xs font-bold text-white hover:bg-emerald-800 transition-colors self-start sm:self-auto"
+              className="inline-flex items-center gap-2 rounded-full bg-emerald-900 px-5 py-2.5 text-xs font-bold text-white hover:bg-emerald-800 transition-colors self-start sm:self-auto shrink-0"
             >
               Start Free Survey
               <ArrowRight className="h-4 w-4 text-amber-400" />
             </Link>
           </div>
 
-          <div className="grid grid-cols-2 gap-4 lg:grid-cols-4">
+          <div className="relative grid grid-cols-1 sm:grid-cols-2 gap-4 lg:grid-cols-4">
+            <div className="hidden lg:block absolute top-9 left-10 right-10 h-0.5 bg-emerald-200/80 pointer-events-none" />
             {[
               {
+                step: '01',
                 icon: ClipboardCheck,
                 title: 'Free Site Survey',
                 desc: '3D shadow & load analysis at your home or facility in AP/Telangana.',
               },
               {
+                step: '02',
                 icon: Sun,
                 title: 'Custom Design & Portal',
                 desc: 'PM Surya Ghar portal registration and Tier-1 panel layout.',
               },
               {
+                step: '03',
                 icon: Wrench,
                 title: 'Certified Installation',
                 desc: 'Cyclone-rated mounting with neat DC/AC cabling and earthing.',
               },
               {
+                step: '04',
                 icon: IndianRupee,
                 title: 'Net Metering & DBT',
-                desc: 'DISCOM inspection and ₹78,000 subsidy credited to your bank.',
+                desc: 'Complete DISCOM inspection and subsidy processing, subject to eligibility and applicable scheme requirements.',
               },
             ].map((item) => (
               <div
                 key={item.title}
-                className="rounded-2xl border border-slate-200 bg-slate-50 p-5 space-y-3 hover:border-emerald-600 hover:bg-white transition-all"
+                className="relative z-10 rounded-2xl border border-emerald-100 bg-white p-4 space-y-2.5 shadow-sm hover:border-emerald-600 transition-all"
               >
-                <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-emerald-900 text-amber-400">
+                <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-emerald-900 text-amber-400">
                   <item.icon className="h-5 w-5" />
                 </div>
                 <h3 className="text-sm sm:text-base font-bold text-slate-900">
@@ -630,12 +644,10 @@ export default function Home() {
                 Trusted by 200+ Solar Owners Across AP & Telangana
               </h2>
             </div>
-            <div className="grid grid-cols-2 gap-4">
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
               {[
-                { icon: ShieldCheck, title: 'MNRE Certified', sub: '& Approved Vendor' },
-                { icon: Sun, title: '200+', sub: 'Installations' },
-                { icon: Users, title: '50+', sub: 'Expert Team' },
-                { icon: Award, title: '18+ Years', sub: 'of Experience' },
+                { icon: ShieldCheck, title: 'MNRE Certified', sub: 'PM Surya Ghar Approved Vendor' },
+                { icon: Sun, title: 'End-to-End Installation', sub: 'DISCOM Net Metering & Subsidy Support' },
               ].map((item) => (
                 <div
                   key={item.title}
@@ -645,7 +657,7 @@ export default function Home() {
                     <item.icon className="h-5 w-5" />
                   </div>
                   <div>
-                    <p className="text-sm sm:text-base font-extrabold text-slate-900 leading-none">
+                    <p className="text-sm font-extrabold text-slate-900 leading-none">
                       {item.title}
                     </p>
                     <p className="text-[11px] text-slate-500 mt-1">{item.sub}</p>
@@ -656,30 +668,47 @@ export default function Home() {
           </div>
 
           <div className="lg:col-span-6">
-            <div className="rounded-2xl bg-emerald-950 p-6 sm:p-8 text-white shadow-xl">
-              <div className="flex items-center justify-between gap-4 mb-4">
-                <span className="rounded-full bg-amber-400 px-3 py-1 text-xs font-extrabold text-emerald-950">
+            <div className="rounded-2xl bg-emerald-950 p-5 sm:p-6 text-white shadow-xl">
+              <div className="flex items-center justify-between gap-4 mb-3">
+                <span className="rounded-full bg-amber-400 px-3 py-0.5 text-xs font-extrabold text-emerald-950">
                   {currentStory.system}
                 </span>
-                <div className="flex items-center gap-0.5 text-amber-400">
-                  {[...Array(5)].map((_, i) => (
-                    <Star key={i} className="h-4 w-4 fill-current" />
-                  ))}
+                <div className="flex items-center gap-2">
+                  <div className="flex items-center gap-0.5 text-amber-400">
+                    {[...Array(5)].map((_, i) => (
+                      <Star key={i} className="h-3.5 w-3.5 fill-current" />
+                    ))}
+                  </div>
+                  <a
+                    href="https://www.google.com/search?q=Moulya+Solar+Energies+Hyderabad+reviews"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="text-[11px] font-medium text-emerald-300 hover:text-amber-300 underline underline-offset-2"
+                  >
+                    Google Review
+                  </a>
                 </div>
               </div>
-              <blockquote className="text-sm sm:text-base text-slate-100 leading-relaxed italic">
+              <blockquote className="text-sm text-slate-100 leading-relaxed italic">
                 “{currentStory.quote}”
               </blockquote>
-              <div className="mt-5 pt-4 border-t border-emerald-800/80 flex items-center justify-between">
-                <div>
-                  <p className="text-sm font-bold text-white">
-                    {currentStory.name}
-                  </p>
-                  <p className="text-xs text-emerald-300">
-                    {currentStory.location}
-                  </p>
+              <div className="mt-4 pt-3 border-t border-emerald-800/80 flex items-center justify-between gap-3">
+                <div className="flex items-center gap-3">
+                  <img
+                    src="https://images.unsplash.com/photo-1613665813446-82a78c468a1d?auto=format&fit=crop&w=160&q=80"
+                    alt={`${currentStory.name} solar installation`}
+                    className="h-10 w-10 rounded-full object-cover border border-emerald-700 shrink-0"
+                  />
+                  <div>
+                    <p className="text-sm font-bold text-white leading-tight">
+                      {currentStory.name}
+                    </p>
+                    <p className="text-xs text-emerald-300">
+                      {currentStory.location}
+                    </p>
+                  </div>
                 </div>
-                <div className="flex items-center gap-1.5">
+                <div className="flex items-center gap-1.5 shrink-0">
                   {TESTIMONIALS.map((t, idx) => (
                     <button
                       key={t.name}

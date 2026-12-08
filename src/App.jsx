@@ -5,6 +5,7 @@ import Solutions from './pages/Solutions';
 import Subsidy from './pages/Subsidy';
 import Calculator from './pages/Calculator';
 import Projects from './pages/Projects';
+import ProjectDetail from './pages/ProjectDetail';
 import About from './pages/About';
 import Contact from './pages/Contact';
 
@@ -18,6 +19,7 @@ export default function App() {
           <Route path="subsidy" element={<Subsidy />} />
           <Route path="calculator" element={<Calculator />} />
           <Route path="projects" element={<Projects />} />
+          <Route path="projects/:id" element={<ProjectDetail />} />
           <Route path="about" element={<About />} />
           <Route path="contact" element={<Contact />} />
         </Route>

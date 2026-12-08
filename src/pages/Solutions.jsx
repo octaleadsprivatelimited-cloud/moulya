@@ -8,7 +8,9 @@ const SEGMENTS = [
     icon: HomeIcon,
     title: 'Residential Rooftop',
     range: '1 kW – 10 kW',
-    img: 'https://images.unsplash.com/photo-1508514177221-188b1cf16e9d?auto=format&fit=crop&w=600&q=80',
+    idealFor: 'Independent homes, villas & apartments',
+    to: '/subsidy',
+    img: 'https://images.unsplash.com/photo-1613665813446-82a78c468a1d?auto=format&fit=crop&w=800&q=80',
     desc: 'Cut home electricity bills by up to 90% with On-Grid or Hybrid systems. Eligible for up to ₹78,000 PM Surya Ghar DBT subsidy.',
     points: [
       'Elevated or flush GI mounting structures',
@@ -20,8 +22,10 @@ const SEGMENTS = [
     icon: Building2,
     title: 'Commercial & Institutional',
     range: '10 kW – 100 kW',
-    img: 'https://images.unsplash.com/photo-1497440001374-f26997328c1b?auto=format&fit=crop&w=600&q=80',
-    desc: 'Ideal for schools, hospitals, offices, cold storages, and retail complexes with high daytime power tariffs.',
+    idealFor: 'Schools, hospitals, offices & retail',
+    to: '/calculator',
+    img: 'https://images.unsplash.com/photo-1497440001374-f26997328c1b?auto=format&fit=crop&w=800&q=80',
+    desc: 'High-ROI solar power engineered for schools, hospitals, offices, cold storages, and retail complexes with high daytime tariffs.',
     points: [
       '40% Accelerated Depreciation tax benefit',
       '3 to 3.5 years typical payback period',
@@ -32,7 +36,9 @@ const SEGMENTS = [
     icon: Factory,
     title: 'Industrial Solar Plants',
     range: '100 kW – 1 MW+',
-    img: 'https://images.unsplash.com/photo-1559302504-64aae6ca6b6d?auto=format&fit=crop&w=600&q=80',
+    idealFor: 'Factories, mills & warehouses',
+    to: '/projects',
+    img: 'https://images.unsplash.com/photo-1559302504-64aae6ca6b6d?auto=format&fit=crop&w=800&q=80',
     desc: 'High-capacity HT/LT synchronized solar arrays for factories, mills, and warehouses across AP & TG industrial corridors.',
     points: [
       'Custom structural & wind-load engineering',
@@ -47,63 +53,72 @@ export default function Solutions() {
     <div className="bg-slate-50 min-h-screen">
       {/* Header - Dark Emerald to Solar Photo Banner */}
       <section
-        className="relative overflow-hidden bg-emerald-950 text-white py-14"
+        className="relative overflow-hidden bg-emerald-950 text-white py-10 sm:py-11"
         style={{
           backgroundImage:
-            'url("https://images.unsplash.com/photo-1509391366360-2e959784a276?auto=format&fit=crop&w=1600&q=80")',
+            'url("https://images.unsplash.com/photo-1613665813446-82a78c468a1d?auto=format&fit=crop&w=1600&q=80")',
           backgroundSize: 'cover',
           backgroundPosition: 'center',
         }}
       >
-        <div className="absolute inset-0 bg-gradient-to-r from-emerald-950 via-emerald-950/85 to-emerald-950/35" />
+        <div className="absolute inset-0 bg-gradient-to-r from-emerald-950 via-emerald-950/85 to-emerald-950/40" />
         <div className="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <h1 className="text-3xl sm:text-5xl font-extrabold">
-            Solar Solutions
+          <nav aria-label="Breadcrumb" className="mb-3 flex items-center gap-2 text-xs font-medium text-emerald-200">
+            <Link to="/" className="hover:text-amber-300 transition-colors focus-visible:outline-none focus-visible:underline">
+              Home
+            </Link>
+            <span className="text-emerald-600">/</span>
+            <span className="text-amber-400 font-semibold">Solar Solutions</span>
+          </nav>
+          <h1 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight">
+            Solar Solutions for Every Need
           </h1>
-          <p className="mt-2 max-w-xl text-emerald-100 text-base sm:text-lg">
-            Choose the right solar system for your needs across Telangana &
-            Andhra Pradesh.
+          <p className="mt-2.5 max-w-2xl text-emerald-100 text-sm sm:text-base leading-relaxed">
+            Tailored residential, commercial, and industrial solar installations engineered for maximum savings across Andhra Pradesh and Telangana.
           </p>
         </div>
       </section>
 
-      {/* Segments Grid (2x2 on Mobile, 3-col on Desktop) */}
+      {/* Segments Grid (2-col Mobile/Tablet, 3-col Desktop) */}
       <Reveal>
         <section className="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8">
-          <div className="grid grid-cols-2 gap-3 sm:gap-8 md:grid-cols-3">
-            {SEGMENTS.map((seg, idx) => (
+          <div className="grid grid-cols-2 gap-3 sm:gap-6 lg:grid-cols-3">
+            {SEGMENTS.map((seg) => (
               <div
                 key={seg.title}
-                className={`${
-                  idx === 2 ? 'col-span-2 md:col-span-1' : ''
-                } overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm flex flex-col justify-between`}
+                className="group h-full overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm hover:shadow-md hover:border-emerald-600 transition-all flex flex-col justify-between"
               >
                 <div>
-                  <img
-                    src={seg.img}
-                    alt={seg.title}
-                    className="h-28 sm:h-40 w-full object-cover"
-                  />
-                  <div className="p-4 sm:p-6">
-                    <div className="flex flex-wrap items-center justify-between gap-2 mb-2.5 sm:mb-3">
-                      <div className="flex h-8 w-8 sm:h-10 sm:w-10 items-center justify-center rounded-xl bg-emerald-50 text-emerald-800">
-                        <seg.icon className="h-4 w-4 sm:h-5 sm:w-5" />
+                  <div className="aspect-[16/10] w-full overflow-hidden bg-slate-100">
+                    <img
+                      src={seg.img}
+                      alt={seg.title}
+                      className="h-full w-full object-cover group-hover:scale-105 transition-transform duration-300"
+                    />
+                  </div>
+                  <div className="p-5 sm:p-6">
+                    <div className="flex flex-wrap items-center justify-between gap-2 mb-3">
+                      <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-emerald-50 text-emerald-800">
+                        <seg.icon className="h-5 w-5" />
                       </div>
-                      <span className="rounded-full bg-amber-50 px-2 sm:px-3 py-0.5 sm:py-1 text-[10px] sm:text-xs font-bold text-amber-700 border border-amber-200">
+                      <span className="rounded-full bg-amber-50 px-3 py-1 text-xs font-bold text-amber-800 border border-amber-200">
                         {seg.range}
                       </span>
                     </div>
-                    <h2 className="text-sm sm:text-xl font-extrabold text-slate-900">
+                    <h2 className="text-lg sm:text-xl font-extrabold text-slate-900">
                       {seg.title}
                     </h2>
-                    <p className="mt-1.5 text-xs sm:text-sm text-slate-600 leading-relaxed line-clamp-3 sm:line-clamp-none">
+                    <p className="mt-1 text-xs font-semibold text-emerald-700">
+                      Ideal for: {seg.idealFor}
+                    </p>
+                    <p className="mt-2.5 text-sm text-slate-600 leading-relaxed">
                       {seg.desc}
                     </p>
-                    <ul className="hidden sm:block mt-4 space-y-2">
+                    <ul className="mt-4 space-y-2">
                       {seg.points.map((pt) => (
                         <li
                           key={pt}
-                          className="flex items-start gap-2 text-xs text-slate-700"
+                          className="flex items-start gap-2 text-xs sm:text-sm text-slate-700"
                         >
                           <CheckCircle2 className="h-4 w-4 text-emerald-600 shrink-0 mt-0.5" />
                           <span>{pt}</span>
@@ -112,12 +127,12 @@ export default function Solutions() {
                     </ul>
                   </div>
                 </div>
-                <div className="px-4 pb-4 sm:px-6 sm:pb-6">
+                <div className="px-5 pb-5 sm:px-6 sm:pb-6 pt-2">
                   <Link
-                    to="/contact"
-                    className="inline-flex w-full items-center justify-center gap-1.5 rounded-xl bg-emerald-900 px-3 py-2.5 sm:py-3 text-xs sm:text-sm font-bold text-white hover:bg-emerald-800 transition-colors text-center"
+                    to={seg.to}
+                    className="inline-flex w-full items-center justify-center gap-2 rounded-xl bg-emerald-900 px-4 py-3 text-sm font-bold text-white hover:bg-emerald-800 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-400 focus-visible:ring-offset-2 transition-colors"
                   >
-                    <span>Request Quote</span>
+                    <span>Explore Solution</span>
                     <ArrowRight className="h-4 w-4 text-amber-400 shrink-0" />
                   </Link>
                 </div>
@@ -215,6 +230,99 @@ export default function Solutions() {
                   inverter firmware updates to keep generation at peak efficiency.
                 </p>
               </div>
+            </div>
+          </div>
+        </section>
+      </Reveal>
+
+      {/* Compact Comparison + Free Site Survey CTA */}
+      <Reveal>
+        <section className="bg-white border-t border-slate-200 py-12">
+          <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 space-y-10">
+            <div>
+              <span className="text-xs font-bold uppercase tracking-widest text-emerald-700">
+                Quick Comparison
+              </span>
+              <h2 className="mt-1 text-2xl font-extrabold text-slate-900">
+                Residential vs. Commercial vs. Industrial Solar
+              </h2>
+              <div className="mt-5 grid grid-cols-2 gap-3 sm:gap-4 md:grid-cols-3">
+                {[
+                  {
+                    type: 'Residential',
+                    badge: 'Most Popular',
+                    capacity: '1 kW – 10 kW',
+                    benefit: 'PM Surya Ghar Subsidy',
+                    grid: 'Single / Three-Phase LT',
+                  },
+                  {
+                    type: 'Commercial',
+                    badge: 'High ROI',
+                    capacity: '10 kW – 100 kW',
+                    benefit: '40% Accelerated Depreciation',
+                    grid: 'Three-Phase LT / HT',
+                  },
+                  {
+                    type: 'Industrial',
+                    badge: 'High Capacity',
+                    capacity: '100 kW – 1 MW+',
+                    benefit: 'HT/LT Tariff Reduction',
+                    grid: 'HT Synchronized',
+                  },
+                ].map((item) => (
+                  <div
+                    key={item.type}
+                    className="rounded-2xl border border-slate-200 bg-slate-50 p-5 space-y-3 hover:border-emerald-600 hover:bg-white transition-all"
+                  >
+                    <div className="flex items-center justify-between gap-2">
+                      <h3 className="text-base font-extrabold text-slate-900">
+                        {item.type}
+                      </h3>
+                      <span className="rounded-full bg-amber-400 px-2.5 py-0.5 text-[11px] font-bold text-emerald-950">
+                        {item.badge}
+                      </span>
+                    </div>
+                    <div className="space-y-2 text-xs sm:text-sm pt-1">
+                      <div className="flex items-center justify-between border-b border-slate-200 pb-2">
+                        <span className="text-slate-500">Typical Capacity</span>
+                        <span className="rounded-md bg-emerald-100 px-2 py-0.5 font-bold text-emerald-900">
+                          {item.capacity}
+                        </span>
+                      </div>
+                      <div className="flex items-center justify-between border-b border-slate-200 pb-2">
+                        <span className="text-slate-500">Primary Benefit</span>
+                        <span className="font-semibold text-emerald-800 text-right">
+                          {item.benefit}
+                        </span>
+                      </div>
+                      <div className="flex items-center justify-between pt-0.5">
+                        <span className="text-slate-500">Grid Connection</span>
+                        <span className="font-medium text-slate-800 text-right">
+                          {item.grid}
+                        </span>
+                      </div>
+                    </div>
+                  </div>
+                ))}
+              </div>
+            </div>
+
+            <div className="rounded-2xl bg-emerald-950 p-6 sm:p-8 text-white flex flex-col sm:flex-row sm:items-center justify-between gap-6">
+              <div>
+                <h3 className="text-xl sm:text-2xl font-extrabold">
+                  Not sure which solar system fits your roof?
+                </h3>
+                <p className="mt-1 text-sm text-emerald-100">
+                  Book a free site survey and get a custom 3D shadow analysis &amp; savings estimate.
+                </p>
+              </div>
+              <Link
+                to="/contact"
+                className="inline-flex items-center justify-center gap-2 rounded-full bg-amber-400 px-6 py-3.5 text-sm font-bold text-emerald-950 shadow-md hover:bg-amber-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white transition-colors shrink-0"
+              >
+                Book Free Site Survey
+                <ArrowRight className="h-4 w-4" />
+              </Link>
             </div>
           </div>
         </section>
