@@ -30,7 +30,18 @@ export default function Home() {
   const [projectOffset, setProjectOffset] = useState(0);
   const [activeStory, setActiveStory] = useState(0);
   const [activeSolutionTab, setActiveSolutionTab] = useState(0);
-  const [showSubsidyPopup, setShowSubsidyPopup] = useState(true);
+  const [showSubsidyPopup, setShowSubsidyPopup] = useState(() => {
+    try {
+      const count = Number(sessionStorage.getItem('moulya_subsidy_popup_count') || '0');
+      if (count < 2) {
+        sessionStorage.setItem('moulya_subsidy_popup_count', String(count + 1));
+        return true;
+      }
+      return false;
+    } catch {
+      return true;
+    }
+  });
   const currentStory = TESTIMONIALS[activeStory] || TESTIMONIALS[0];
 
   const homeSolutions = [

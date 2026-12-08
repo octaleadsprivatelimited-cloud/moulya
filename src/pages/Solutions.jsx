@@ -269,35 +269,37 @@ export default function Solutions() {
                     benefit: 'HT/LT Tariff Reduction',
                     grid: 'HT Synchronized',
                   },
-                ].map((item) => (
+                ].map((item, idx) => (
                   <div
                     key={item.type}
-                    className="rounded-2xl border border-slate-200 bg-slate-50 p-5 space-y-3 hover:border-emerald-600 hover:bg-white transition-all"
+                    className={`${
+                      idx === 2 ? 'col-span-2 md:col-span-1' : ''
+                    } rounded-2xl border border-slate-200 bg-slate-50 p-3.5 sm:p-5 space-y-3 hover:border-emerald-600 hover:bg-white transition-all`}
                   >
-                    <div className="flex items-center justify-between gap-2">
-                      <h3 className="text-base font-extrabold text-slate-900">
+                    <div className="flex flex-col items-start gap-1.5 sm:flex-row sm:items-center sm:justify-between sm:gap-2">
+                      <h3 className="text-sm sm:text-base font-extrabold text-slate-900">
                         {item.type}
                       </h3>
-                      <span className="rounded-full bg-amber-400 px-2.5 py-0.5 text-[11px] font-bold text-emerald-950">
+                      <span className="rounded-full bg-amber-400 px-2.5 py-0.5 text-[10px] sm:text-[11px] font-bold text-emerald-950">
                         {item.badge}
                       </span>
                     </div>
                     <div className="space-y-2 text-xs sm:text-sm pt-1">
-                      <div className="flex items-center justify-between border-b border-slate-200 pb-2">
-                        <span className="text-slate-500">Typical Capacity</span>
-                        <span className="rounded-md bg-emerald-100 px-2 py-0.5 font-bold text-emerald-900">
+                      <div className="flex flex-col gap-1 sm:flex-row sm:items-center sm:justify-between border-b border-slate-200 pb-2">
+                        <span className="text-[11px] sm:text-xs text-slate-500">Typical Capacity</span>
+                        <span className="inline-block w-fit rounded-md bg-emerald-100 px-2 py-0.5 text-xs font-bold text-emerald-900">
                           {item.capacity}
                         </span>
                       </div>
-                      <div className="flex items-center justify-between border-b border-slate-200 pb-2">
-                        <span className="text-slate-500">Primary Benefit</span>
-                        <span className="font-semibold text-emerald-800 text-right">
+                      <div className="flex flex-col gap-0.5 sm:flex-row sm:items-center sm:justify-between border-b border-slate-200 pb-2">
+                        <span className="text-[11px] sm:text-xs text-slate-500">Primary Benefit</span>
+                        <span className="font-semibold text-emerald-800 sm:text-right">
                           {item.benefit}
                         </span>
                       </div>
-                      <div className="flex items-center justify-between pt-0.5">
-                        <span className="text-slate-500">Grid Connection</span>
-                        <span className="font-medium text-slate-800 text-right">
+                      <div className="flex flex-col gap-0.5 sm:flex-row sm:items-center sm:justify-between pt-0.5">
+                        <span className="text-[11px] sm:text-xs text-slate-500">Grid Connection</span>
+                        <span className="font-medium text-slate-800 sm:text-right">
                           {item.grid}
                         </span>
                       </div>

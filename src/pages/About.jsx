@@ -114,15 +114,17 @@ export default function About() {
       <Reveal>
         <section className="bg-emerald-950 text-white py-16">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <div className="grid grid-cols-2 gap-3 sm:gap-8">
-            <div className="border border-emerald-800 border-t-4 border-t-amber-400 bg-emerald-900/50 p-4 sm:p-8 space-y-2 sm:space-y-3">
-              <div className="flex items-center gap-2 sm:gap-3">
-                <Target className="h-5 w-5 sm:h-6 sm:w-6 text-amber-400 shrink-0" />
-                <h2 className="text-base sm:text-xl font-extrabold text-white">
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-4 sm:gap-8">
+            <div className="rounded-none border border-emerald-700/80 border-l-4 border-l-amber-400 bg-emerald-900/70 p-6 sm:p-8 space-y-3 shadow-lg">
+              <div className="flex items-center gap-3">
+                <div className="flex h-10 w-10 items-center justify-center rounded-none bg-amber-400 text-emerald-950 shrink-0">
+                  <Target className="h-5 w-5" />
+                </div>
+                <h2 className="text-lg sm:text-xl font-extrabold text-white tracking-tight">
                   Our Mission
                 </h2>
               </div>
-              <p className="text-xs sm:text-sm text-emerald-100 leading-relaxed">
+              <p className="text-sm text-emerald-100 leading-relaxed">
                 To make clean, reliable rooftop solar accessible to every home and
                 business in Telangana and Andhra Pradesh through honest sizing,
                 Tier-1 ALMM-approved hardware, and zero-hassle PM Surya Ghar
@@ -130,14 +132,16 @@ export default function About() {
               </p>
             </div>
 
-            <div className="border border-emerald-800 border-t-4 border-t-emerald-400 bg-emerald-900/50 p-4 sm:p-8 space-y-2 sm:space-y-3">
-              <div className="flex items-center gap-2 sm:gap-3">
-                <Eye className="h-5 w-5 sm:h-6 sm:w-6 text-emerald-300 shrink-0" />
-                <h2 className="text-base sm:text-xl font-extrabold text-white">
+            <div className="rounded-none border border-emerald-700/80 border-l-4 border-l-emerald-400 bg-emerald-900/70 p-6 sm:p-8 space-y-3 shadow-lg">
+              <div className="flex items-center gap-3">
+                <div className="flex h-10 w-10 items-center justify-center rounded-none bg-emerald-400 text-emerald-950 shrink-0">
+                  <Eye className="h-5 w-5" />
+                </div>
+                <h2 className="text-lg sm:text-xl font-extrabold text-white tracking-tight">
                   Our Vision
                 </h2>
               </div>
-              <p className="text-xs sm:text-sm text-emerald-100 leading-relaxed">
+              <p className="text-sm text-emerald-100 leading-relaxed">
                 To be the most trusted regional solar EPC partner in South
                 India—known for 25-year plant durability, transparent pricing, and
                 measurable electricity bill savings.
